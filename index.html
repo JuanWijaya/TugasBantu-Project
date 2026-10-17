@@ -355,35 +355,23 @@ const V = {
   home() {
     return `
     <div class="rounded-2xl bg-ink-900 text-white p-5 sm:p-7 lg:p-8 border border-[#CFE0FA] shadow-xs">
-      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
-        <div class="xl:col-span-7">
-          <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-[11px] sm:text-xs font-semibold text-white mb-3.5">
-            ${ic('zap', 'w-3.5 h-3.5')} <span>Layanan Same-Day Khusus Area Kampus</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
-            Antar barang, pindahan kos, atau antre birokrasi? Serahkan ke rekan mahasiswa.
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
-            Seluruh mitra melewati verifikasi KTM. Dana aman ditahan di rekening bersama (Escrow) hingga tugas beres, dan identitasmu terjaga secara anonim.
-          </p>
-          <div class="mt-4">
-            <button type="button" onclick="switchMode('m')" class="bg-[#1F62C8] hover:bg-[#1954AE] text-white rounded-xl px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer shadow-xs">
-              ${ic('briefcase', 'w-4 h-4')} Ingin cari penghasilan tambahan? Buka Portal Penyedia →
-            </button>
-          </div>
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-[11px] sm:text-xs font-semibold text-white mb-3.5">
+          ${ic('zap', 'w-3.5 h-3.5')} <span>Layanan Same-Day Khusus Area Kampus</span>
         </div>
-
-        <div class="xl:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div class="w-9 h-9 rounded-xl bg-[#1F62C8]/15 text-[#1F62C8] flex items-center justify-center mb-2.5">${ic('shield', 'w-5 h-5')}</div>
-            <div class="text-xs sm:text-sm font-bold text-white">100% Dana Escrow</div>
-            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Pembayaran baru diteruskan ke penyedia setelah tugas kamu konfirmasi selesai.</p>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
-            <div class="w-9 h-9 rounded-xl bg-[#2EB67D]/15 text-[#2EB67D] flex items-center justify-center mb-2.5">${ic('badge', 'w-5 h-5')}</div>
-            <div class="text-xs sm:text-sm font-bold text-white">Mitra KTM Valid</div>
-            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Mahasiswa aktif terverifikasi dengan sistem rating & ulasan transparan.</p>
-          </div>
+        
+        <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+          Antar, Antre, atau Angkut? Serahkan ke teman kampus.
+        </h2>
+        
+        <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+          Seluruh mitra melewati verifikasi KTM. Dana aman ditahan di rekening bersama (Escrow) hingga tugas beres, dan identitasmu terjaga secara anonim.
+        </p>
+        
+        <div class="mt-5">
+          <button type="button" onclick="switchMode('m')" class="bg-[#1F62C8] hover:bg-[#1954AE] text-white rounded-xl px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer shadow-xs">
+            ${ic('briefcase', 'w-4 h-4')} Ingin cari penghasilan tambahan? Buka Portal Penyedia →
+          </button>
         </div>
       </div>
     </div>
