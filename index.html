@@ -1,340 +1,511 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>TugasBantu — Platform Bantuan Jasa Mahasiswa Terverifikasi</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
-      colors: {
-        brand: { 50:'#EAF2FF', 100:'#CFE0FA', 400:'#1F62C8', 500:'#1954AE', 600:'#14458F' },
-        ink: { 800:'#0B2A57', 900:'#0B2A57', 950:'#071D3D' },
-        accent: { 400:'#FFC72C', 500:'#E6B326' },
-        success: { 500:'#2EB67D' }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>TugasBantu — Platform Bantuan Jasa Mahasiswa Terverifikasi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { 50: '#EAF2FF', 100: '#CFE0FA', 400: '#1F62C8', 500: '#1954AE', 600: '#14458F' },
+            ink: { 800: '#0B2A57', 900: '#0B2A57', 950: '#071D3D' },
+            accent: { 400: '#FFC72C', 500: '#E6B326' },
+            success: { 500: '#2EB67D' }
+          }
+        }
       }
     }
-  }
-}
-</script>
-<style>
-  body { background-color: #FFFFFF; color: #0B2A57; -webkit-font-smoothing: antialiased; }
-  .card { background: #FFFFFF; border-radius: 1rem; border: 1px solid #CFE0FA; box-shadow: 0 1px 2px 0 rgba(11,42,87,0.04); transition: all 0.2s ease; }
-  .card-hover:hover { background: #EAF2FF; border-color: #CFE0FA; box-shadow: 0 10px 24px -6px rgba(11,42,87,0.10); transform: translateY(-2px); }
-  .btn-primary { background: #1F62C8; color: #FFFFFF; font-weight: 600; border-radius: 0.75rem; padding: 0.65rem 1.15rem; font-size: 0.85rem; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; }
-  .btn-primary:hover { background: #1954AE; }
-  .btn-accent { background: #1F62C8; color: #FFFFFF; font-weight: 700; border-radius: 0.75rem; padding: 0.65rem 1.15rem; font-size: 0.85rem; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; cursor: pointer; }
-  .btn-accent:hover { background: #1954AE; }
-  .btn-ghost { background: #FFFFFF; color: #0B2A57; font-weight: 600; border-radius: 0.75rem; padding: 0.55rem 0.95rem; font-size: 0.8rem; border: 1px solid #CFE0FA; transition: all 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer; }
-  .btn-ghost:hover { background: #EAF2FF; color: #0B2A57; border-color: #CFE0FA; }
-  .inp { width: 100%; border: 1px solid #CFE0FA; border-radius: 0.75rem; padding: 0.65rem 0.9rem; font-size: 0.85rem; background: #FFFFFF; color: #0B2A57; }
-  .inp:focus { outline: none; border-color: #1F62C8; box-shadow: 0 0 0 3px rgba(31,98,200,0.16); }
-  .nav-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.9rem; border-radius: 0.75rem; font-size: 0.85rem; font-weight: 600; transition: all 0.15s; width: 100%; text-align: left; cursor: pointer; }
-  .tabular { font-variant-numeric: tabular-nums; }
-</style>
+  </script>
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #0B2A57;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      background: #FFFFFF;
+      border-radius: 1rem;
+      border: 1px solid #CFE0FA;
+      box-shadow: 0 1px 2px 0 rgba(11, 42, 87, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .card-hover:hover {
+      background: #EAF2FF;
+      border-color: #CFE0FA;
+      box-shadow: 0 10px 24px -6px rgba(11, 42, 87, 0.10);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #1F62C8;
+      color: #FFFFFF;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.85rem;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #1954AE;
+    }
+
+    .btn-accent {
+      background: #1F62C8;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 0.75rem;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.85rem;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-accent:hover {
+      background: #1954AE;
+    }
+
+    .btn-ghost {
+      background: #FFFFFF;
+      color: #0B2A57;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.95rem;
+      font-size: 0.8rem;
+      border: 1px solid #CFE0FA;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: #EAF2FF;
+      color: #0B2A57;
+      border-color: #CFE0FA;
+    }
+
+    .inp {
+      width: 100%;
+      border: 1px solid #CFE0FA;
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.85rem;
+      background: #FFFFFF;
+      color: #0B2A57;
+    }
+
+    .inp:focus {
+      outline: none;
+      border-color: #1F62C8;
+      box-shadow: 0 0 0 3px rgba(31, 98, 200, 0.16);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
+
 <body class="min-h-screen flex flex-col lg:flex-row pb-20 lg:pb-0">
 
-<!-- SIDEBAR DESKTOP -->
-<aside id="sidebar-desk" class="hidden lg:flex lg:w-72 bg-white border-r border-[#CFE0FA] shrink-0 flex-col justify-between sticky top-0 h-screen z-30 transition-colors duration-200">
-  <div>
-    <div id="brand-box-desk" class="px-6 py-5 flex items-center gap-3 border-b border-[#CFE0FA]">
-      <div class="w-10 h-10 rounded-xl bg-[#1F62C8] text-white flex items-center justify-center shadow-xs shrink-0" id="brand-icon-desktop"></div>
-      <div>
-        <div class="flex items-center gap-1.5">
-          <h1 id="brand-title-desk" class="font-extrabold text-lg tracking-tight text-[#1F62C8] leading-none">TugasBantu</h1>
-          <span id="role-badge-desk" class="text-[10px] font-bold uppercase tracking-wider bg-[#EAF2FF] text-[#1F62C8] px-1.5 py-0.5 rounded">Kampus</span>
-        </div>
-        <p id="brand-sub-desk" class="text-[11px] text-slate-500 font-medium mt-1">Jasa Mahasiswa Terverifikasi</p>
-      </div>
-    </div>
-
-    <div class="px-5 pt-5 pb-2">
-      <div id="role-label-desk" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">Peran Pengguna (Customer Segments)</div>
-      <div id="switcher-wrap-desk" class="bg-[#EAF2FF] p-1 rounded-xl grid grid-cols-2 gap-1 text-xs font-bold">
-        <button type="button" id="rp-desk" onclick="switchMode('p')" class="py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"></button>
-        <button type="button" id="rm-desk" onclick="switchMode('m')" class="py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"></button>
-      </div>
-    </div>
-
-    <div class="px-4 py-3">
-      <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-2" id="menu-label-desk">Menu Pencari Jasa</div>
-      <nav id="nav-desk" class="flex flex-col gap-1"></nav>
-    </div>
-  </div>
-
-  <div id="user-box-desk" class="p-4 border-t border-[#CFE0FA]">
-    <div id="user-card-inner" class="p-3 rounded-xl bg-[#EAF2FF] border border-[#CFE0FA] flex items-center gap-3">
-      <div class="w-9 h-9 rounded-lg bg-ink-900 text-white font-bold text-xs flex items-center justify-center shrink-0" id="user-avatar-desk">RP</div>
-      <div class="min-w-0 flex-1">
-        <p class="text-xs font-bold text-ink-900 truncate" id="user-name-desk">Raka Pratama</p>
-        <p class="text-[11px] text-slate-500 truncate mt-0.5" id="user-sub-desk">Identitas Anonim: R***</p>
-      </div>
-    </div>
-  </div>
-</aside>
-
-<!-- AREA UTAMA -->
-<div class="flex-1 flex flex-col min-w-0">
-  <header class="bg-white/95 backdrop-blur-md border-b border-[#CFE0FA] sticky top-0 z-30">
-    <div class="px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="lg:hidden w-9 h-9 rounded-xl bg-[#1F62C8] text-white flex items-center justify-center shrink-0" id="brand-icon-mob"></div>
-        <div class="min-w-0">
-          <div class="lg:hidden flex items-center gap-1.5">
-            <span class="font-extrabold text-base text-[#1F62C8] leading-none">TugasBantu</span>
-            <span id="mob-badge-role" class="text-[9px] font-bold uppercase bg-[#EAF2FF] text-[#1F62C8] px-1.5 py-0.5 rounded">Pencari</span>
+  <!-- SIDEBAR DESKTOP -->
+  <aside id="sidebar-desk"
+    class="hidden lg:flex lg:w-72 bg-white border-r border-[#CFE0FA] shrink-0 flex-col justify-between sticky top-0 h-screen z-30 transition-colors duration-200">
+    <div>
+      <div id="brand-box-desk" class="px-6 py-5 flex items-center gap-3 border-b border-[#CFE0FA]">
+        <div class="w-10 h-10 rounded-xl bg-[#1F62C8] text-white flex items-center justify-center shadow-xs shrink-0"
+          id="brand-icon-desktop"></div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 id="brand-title-desk" class="font-extrabold text-lg tracking-tight text-[#1F62C8] leading-none">
+              TugasBantu</h1>
+            <span id="role-badge-desk"
+              class="text-[10px] font-bold uppercase tracking-wider bg-[#EAF2FF] text-[#1F62C8] px-1.5 py-0.5 rounded">Kampus</span>
           </div>
-          <h2 id="page-title" class="font-bold text-xs lg:text-lg text-slate-500 lg:text-ink-900 truncate mt-0.5 lg:mt-0">Eksplorasi Jasa Kampus</h2>
+          <p id="brand-sub-desk" class="text-[11px] text-slate-500 font-medium mt-1">Jasa Mahasiswa Terverifikasi</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- Switcher HP -->
-        <div class="lg:hidden bg-[#EAF2FF] p-0.5 rounded-xl flex text-[11px] font-bold border border-[#CFE0FA]">
-          <button type="button" id="rp-mob" onclick="switchMode('p')" class="px-2.5 py-1.5 rounded-lg transition-all cursor-pointer">Pencari</button>
-          <button type="button" id="rm-mob" onclick="switchMode('m')" class="px-2.5 py-1.5 rounded-lg transition-all cursor-pointer">Penyedia</button>
+      <div class="px-5 pt-5 pb-2">
+        <div id="role-label-desk" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-1">Peran
+          Pengguna (Customer Segments)</div>
+        <div id="switcher-wrap-desk" class="bg-[#EAF2FF] p-1 rounded-xl grid grid-cols-2 gap-1 text-xs font-bold">
+          <button type="button" id="rp-desk" onclick="switchMode('p')"
+            class="py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"></button>
+          <button type="button" id="rm-desk" onclick="switchMode('m')"
+            class="py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"></button>
         </div>
+      </div>
 
-        <div class="hidden sm:flex items-center gap-1.5 text-xs font-semibold bg-[#EAF2FF] text-[#2EB67D] border border-[#CFE0FA] px-3 py-1.5 rounded-full" id="escrow-pill"></div>
-        <button type="button" onclick="switchMode(S.mode==='p'?'m':'p')" class="hidden lg:inline-flex btn-accent text-xs py-2 px-3.5" id="quick-switch-btn"></button>
+      <div class="px-4 py-3">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2 px-2" id="menu-label-desk">Menu
+          Pencari Jasa</div>
+        <nav id="nav-desk" class="flex flex-col gap-1"></nav>
       </div>
     </div>
-  </header>
 
-  <main id="app" class="flex-1 p-4 sm:p-6 lg:p-10 max-w-[1400px] w-full mx-auto"></main>
-</div>
+    <div id="user-box-desk" class="p-4 border-t border-[#CFE0FA]">
+      <div id="user-card-inner" class="p-3 rounded-xl bg-[#EAF2FF] border border-[#CFE0FA] flex items-center gap-3">
+        <div
+          class="w-9 h-9 rounded-lg bg-ink-900 text-white font-bold text-xs flex items-center justify-center shrink-0"
+          id="user-avatar-desk">RP</div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-bold text-ink-900 truncate" id="user-name-desk">Raka Pratama</p>
+          <p class="text-[11px] text-slate-500 truncate mt-0.5" id="user-sub-desk">Identitas Anonim: R***</p>
+        </div>
+      </div>
+    </div>
+  </aside>
 
-<!-- BOTTOM NAVIGATION BAR (Khusus HP) -->
-<nav id="nav-mob" class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#CFE0FA] z-30 grid grid-cols-4 px-1 py-1.5 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]"></nav>
+  <!-- AREA UTAMA -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-white/95 backdrop-blur-md border-b border-[#CFE0FA] sticky top-0 z-30">
+      <div class="px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="lg:hidden w-9 h-9 rounded-xl bg-[#1F62C8] text-white flex items-center justify-center shrink-0"
+            id="brand-icon-mob"></div>
+          <div class="min-w-0">
+            <div class="lg:hidden flex items-center gap-1.5">
+              <span class="font-extrabold text-base text-[#1F62C8] leading-none">TugasBantu</span>
+              <span id="mob-badge-role"
+                class="text-[9px] font-bold uppercase bg-[#EAF2FF] text-[#1F62C8] px-1.5 py-0.5 rounded">Pencari</span>
+            </div>
+            <h2 id="page-title"
+              class="font-bold text-xs lg:text-lg text-slate-500 lg:text-ink-900 truncate mt-0.5 lg:mt-0">Eksplorasi
+              Jasa Kampus</h2>
+          </div>
+        </div>
 
-<!-- MODAL POPUP -->
-<div id="m" class="hidden fixed inset-0 z-50 bg-[#0B2A57]/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this)closeModal()"></div>
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Switcher HP -->
+          <div class="lg:hidden bg-[#EAF2FF] p-0.5 rounded-xl flex text-[11px] font-bold border border-[#CFE0FA]">
+            <button type="button" id="rp-mob" onclick="switchMode('p')"
+              class="px-2.5 py-1.5 rounded-lg transition-all cursor-pointer">Pencari</button>
+            <button type="button" id="rm-mob" onclick="switchMode('m')"
+              class="px-2.5 py-1.5 rounded-lg transition-all cursor-pointer">Penyedia</button>
+          </div>
 
-<!-- TOAST -->
-<div id="t" class="hidden fixed bottom-20 lg:bottom-6 right-4 lg:right-6 left-4 lg:left-auto z-50 bg-[#0B2A57] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-[#0B2A57] flex items-center gap-2.5"></div>
+          <div
+            class="hidden sm:flex items-center gap-1.5 text-xs font-semibold bg-[#EAF2FF] text-[#2EB67D] border border-[#CFE0FA] px-3 py-1.5 rounded-full"
+            id="escrow-pill"></div>
+          <button type="button" onclick="switchMode(S.mode==='p'?'m':'p')"
+            class="hidden lg:inline-flex btn-accent text-xs py-2 px-3.5" id="quick-switch-btn"></button>
+        </div>
+      </div>
+    </header>
 
-<script>
-const $ = s => document.querySelector(s);
-const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
-const K = 0.12;
-const esc = s => String(s).replace(/</g, '&lt;');
+    <main id="app" class="flex-1 p-4 sm:p-6 lg:p-10 max-w-[1400px] w-full mx-auto"></main>
+  </div>
 
-const ICONS = {
-  handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
-  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
-  package: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
-  chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-  inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-  briefcase: '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
-  wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
-  badge: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
-  shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
-  zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
-  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-  check: '<polyline points="20 6 9 17 4 12"/>',
-  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
-  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
-  sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
-  bike: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
-  truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
-  printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
-  coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>',
-  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
-  repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
-  lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
-};
+  <!-- BOTTOM NAVIGATION BAR (Khusus HP) -->
+  <nav id="nav-mob"
+    class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-[#CFE0FA] z-30 grid grid-cols-4 px-1 py-1.5 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+  </nav>
 
-function ic(name, cls = 'w-4 h-4') {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls} shrink-0">${ICONS[name] || ICONS.sparkles}</svg>`;
-}
+  <!-- MODAL POPUP -->
+  <div id="m" class="hidden fixed inset-0 z-50 bg-[#0B2A57]/60 backdrop-blur-xs flex items-center justify-center p-4"
+    onclick="if(event.target===this)closeModal()"></div>
 
-const ST = ['Menunggu Konfirmasi', 'Diterima Mitra', 'Sedang Dikerjakan', 'Selesai'];
-const AB = ['Terima Pesanan', 'Mulai Pengerjaan', 'Tandai Selesai'];
+  <!-- TOAST -->
+  <div id="t"
+    class="hidden fixed bottom-20 lg:bottom-6 right-4 lg:right-6 left-4 lg:left-auto z-50 bg-[#0B2A57] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-[#0B2A57] flex items-center gap-2.5">
+  </div>
 
-const P = [
-  {id:1, name:'Dimas Aditya', fak:'Fakultas Teknik', org:'Himpunan Mahasiswa Mesin', cat:'Antar', rate:4.9, rv:84, price:8000, unit:'per pengantaran', boost:1, avail:'Siap Menerima Order (Kosong s.d. 17.00)', eta:'< 25 menit', bio:'Antar makanan, paket, dan dokumen laporan di area kampus. Same-day delivery, hafal seluruh gedung kuliah dan dekanat.', specs:['Antar dokumen & berkas akademik','Ambil paket di gerbang/pos satpam','Titip beli makanan kantin/sekitar kampus'], rev:[['Nina S.','Cepat dan sopan, paket aman sampai gedung kuliah.'],['Reza','Tepat waktu, harga ramah kantong mahasiswa.']]},
-  {id:2, name:'Alya Putri', fak:'Fakultas Ekonomi & Bisnis', org:'BEM FEB', cat:'Antre', rate:4.8, rv:61, price:15000, unit:'per antrean', boost:1, avail:'Siap Menerima Order (Kosong s.d. 16.00)', eta:'Update tiap 15 mnt', bio:'Jasa titip antre fotokopi, legalisir dekanat, loket administrasi akademik, dan antrean kantin saat jam istirahat padat.', specs:['Antre loket akademik & kemahasiswaan','Antre cetak/jilid skripsi saat jam sibuk','Laporan posisi antrean via live chat'], rev:[['Bayu','Antre 1 jam, dikabari progresnya tiap 15 menit. Sangat terbantu.']]},
-  {id:3, name:'Fikri Ramadhan', fak:'Fakultas Vokasi', org:'Komunitas Rider Kampus', cat:'Angkut', rate:4.7, rv:47, price:25000, unit:'per angkutan', boost:0, avail:'Siap Menerima Order (Sore & Akhir Pekan)', eta:'Motor Box + Tali', bio:'Bantu angkut barang pindahan kos, galon, koper, dan kardus besar menggunakan motor dengan rak boks pengaman.', specs:['Pindahan kamar kos sekitar kampus','Angkut koper ke stasiun/terminal','Bantuan angkat barang ke lantai 2/3'], rev:[['Sinta','Barang pindahan kos aman semua tanpa lecet.']]},
-  {id:4, name:'Salsa Wijaya', fak:'FISIP', org:'Koperasi Mahasiswa', cat:'Antar', rate:4.8, rv:39, price:7000, unit:'per pengantaran', boost:0, avail:'Siap Menerima Order (Pagi - Sore)', eta:'< 30 menit', bio:'Antar jemput laundry, makanan, dan buku perpustakaan dari area kos putri/putra ke dalam area kampus.', specs:['Ambil & antar laundry kos','Pengembalian buku perpustakaan pusat','Jastip alat tulis & print mendadak'], rev:[['Dika','Makanan masih hangat saat sampai di perpustakaan.']]},
-  {id:5, name:'Bagas Tama', fak:'Fakultas Ilmu Komputer', org:'Panitia Dies Natalis', cat:'Angkut', rate:4.6, rv:28, price:30000, unit:'per angkutan', boost:0, avail:'Siap Menerima Order (Fleksibel)', eta:'Kapasitas Besar', bio:'Spesialis angkut perlengkapan acara organisasi mahasiswa (UKM/Himpunan): banner, kursi lipat, sound portable, dan dus konsumsi.', specs:['Logistik kepanitiaan & organisasi kampus','Angkut peralatan pameran/bazar','Bantuan bongkar muat di lokasi acara'], rev:[['Laras','Logistik acara himpunan jadi jauh lebih lancar.']]},
-  {id:6, name:'Nadia Kusuma', fak:'Fakultas Ilmu Budaya', org:'Duta Kampus', cat:'Antre', rate:4.9, rv:52, price:12000, unit:'per antrean', boost:0, avail:'Siap Menerima Order (Jam Kerja)', eta:'Amanah & Rapi', bio:'Titip antre cetak revisi skripsi, pemberkasan wisuda, dan pengambilan dokumen di biro rektorat.', specs:['Antre jilid hard-cover skripsi','Urut berkas daftar ulang/wisuda','Nota fisik difotokan secara transparan'], rev:[['Hafiz','Rapi dan amanah, nota fisik langsung difotokan lewat chat.']]}
-];
+  <script>
+    const $ = s => document.querySelector(s);
+    const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+    const K = 0.12;
+    const esc = s => String(s).replace(/</g, '&lt;');
 
-const ADS = [
-  {id:'ad1', ic:'printer', title:'Print Kilat Kampus', desc:'Diskon 10% cetak laporan & jilid skripsi', tag:'Mitra Lokal', code:'TUGASPRINT10', loc:'Jl. Lingkar Kampus No. 12'},
-  {id:'ad2', ic:'book', title:'Fotokopi Koperasi Mahasiswa', desc:'Paket jilid hard-cover mulai Rp15.000', tag:'Populer', code:'KOPMAHEMAT', loc:'Gedung Student Center Lt. 1'},
-  {id:'ad3', ic:'coffee', title:'Kafe Tugas & Diskusi', desc:'Kopi susu mahasiswa Rp8.000 + WiFi', tag:'Sponsor', code:'KOPITUGAS8K', loc:'Samping Perpustakaan Pusat'}
-];
+    const ICONS = {
+      handshake: '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>',
+      compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      package: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+      briefcase: '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+      wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+      badge: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+      shield: '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+      zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+      clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      check: '<polyline points="20 6 9 17 4 12"/>',
+      x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      arrowLeft: '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
+      sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+      bike: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+      truck: '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+      printer: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/>',
+      coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>',
+      book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+      repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+      lock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+    };
 
-const S = {
-  mode: 'p',
-  tab: 'home',
-  selectedPv: 1,
-  cat: 'Semua',
-  q: '',
-  w: 50000,
-  v: 'Terverifikasi',
-  online: true,
-  myBoost: true,
-  n: 1001,
-  r: 5,
-  c: [[0, 'Halo! Tim Moderasi & CS TugasBantu online. Ada yang bisa kami bantu terkait pesanan atau keamanan dana Escrow kamu?']],
-  j: [
-    {id:'R1', who:'N***', org:'Pengurus BEM', svc:'Antar dokumen proposal ke Gedung Dekanat Teknik', price:10000, loc:'Perpustakaan Pusat → Fakultas Teknik', when:'Hari ini, 30 menit lagi'},
-    {id:'R2', who:'F***', org:'Mahasiswa Tingkat Akhir', svc:'Antre fotokopi dan jilid hard-cover laporan skripsi (3 rangkap)', price:20000, loc:'Fotokopi Gerbang Utama', when:'Hari ini, 15.30 WIB'},
-    {id:'R3', who:'A***', org:'Panitia Futsal Kampus', svc:'Angkut 4 dus air mineral & perlengkapan medis ke GOR Kampus', price:25000, loc:'Sekretariat UKM → GOR Kampus', when:'Hari ini, 16.15 WIB'}
-  ],
-  o: [
-    {id:'TB-1001', pv:P[0], svc:'Antar paket dokumen ke Gedung Fakultas Teknik', loc:'Gedung Fakultas Teknik', when:'Hari ini, 14.00 WIB', price:8000, pay:'QRIS', st:2, rev:0, disp:'', done:0, who:'R*** (Anonim)'}
-  ]
-};
-
-const NAV_MENU = {
-  p: [
-    ['home', 'compass', 'Eksplorasi', 'Eksplorasi Jasa Kampus'],
-    ['ord', 'package', 'Pesanan', 'Pesanan & Escrow Saya'],
-    ['chat', 'chat', 'Bantuan', 'Live Chat & Mediasi Pelanggan'],
-    ['prof', 'user', 'Profil', 'Profil & Privasi Anonim']
-  ],
-  m: [
-    ['feed', 'inbox', 'Order Masuk', 'Portal Penyedia: Order Masuk'],
-    ['job', 'briefcase', 'Pekerjaan', 'Pekerjaan Aktif Mitra'],
-    ['wal', 'wallet', 'Dompet', 'Dompet & Komisi Escrow'],
-    ['boost', 'zap', 'Boost & Verif', 'Boost Prioritas & Verifikasi Mitra']
-  ]
-};
-
-function toast(m) {
-  const t = $('#t');
-  t.innerHTML = `${ic('sparkles', 'w-4 h-4 text-[#1F62C8]')}<span>${m}</span>`;
-  t.classList.remove('hidden');
-  clearTimeout(S.tt);
-  S.tt = setTimeout(() => t.classList.add('hidden'), 3000);
-}
-
-function showModal(h) {
-  $('#m').innerHTML = `<div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-[#CFE0FA]">${h}</div>`;
-  $('#m').classList.remove('hidden');
-}
-
-function closeModal() {
-  $('#m').classList.add('hidden');
-}
-
-// Fungsi Pergantian Mode (Bebas Konflik DOM)
-function switchMode(m) {
-  S.mode = m;
-  S.tab = m === 'p' ? 'home' : 'feed';
-  render();
-  toast(m === 'p' ? 'Beralih ke Mode Pencari Jasa' : 'Beralih ke Portal Mitra Penyedia Jasa');
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
-
-function goTab(k) {
-  S.tab = k;
-  render();
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
-
-function openProviderPage(id) {
-  S.selectedPv = id;
-  S.tab = 'pv_page';
-  render();
-  window.scrollTo({top: 0, behavior: 'smooth'});
-}
-
-function render() {
-  const isM = S.mode === 'm';
-
-  $('#brand-icon-desktop').innerHTML = ic('handshake', 'w-5 h-5');
-  $('#brand-icon-mob').innerHTML = ic('handshake', 'w-5 h-5');
-  $('#escrow-pill').innerHTML = `${ic('shield', 'w-3.5 h-3.5 text-[#2EB67D]')}<span>${isM ? 'Mode Mitra Terverifikasi' : 'Escrow & Privasi Aktif'}</span>`;
-
-  // Ubah Tema Sidebar saat Mode Penyedia Aktif agar terlihat jelas perbedaannya
-  $('#sidebar-desk').className = isM
-    ? 'hidden lg:flex lg:w-72 bg-ink-900 text-white border-r border-[#CFE0FA] shrink-0 flex-col justify-between sticky top-0 h-screen z-30 transition-colors duration-200'
-    : 'hidden lg:flex lg:w-72 bg-white text-ink-900 border-r border-[#CFE0FA] shrink-0 flex-col justify-between sticky top-0 h-screen z-30 transition-colors duration-200';
-
-  $('#brand-box-desk').className = 'px-6 py-5 flex items-center gap-3 border-b ' + (isM ? 'border-[#CFE0FA]' : 'border-[#CFE0FA]');
-  $('#brand-title-desk').className = 'font-extrabold text-lg tracking-tight leading-none ' + (isM ? 'text-white' : 'text-ink-900');
-  $('#role-badge-desk').textContent = isM ? 'Mitra' : 'Kampus';
-  $('#role-badge-desk').className = 'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ' + (isM ? 'bg-[#1F62C8] text-white' : 'bg-[#EAF2FF] text-[#1F62C8]');
-  $('#mob-badge-role').textContent = isM ? 'Mitra' : 'Pencari';
-  $('#switcher-wrap-desk').className = 'p-1 rounded-xl grid grid-cols-2 gap-1 text-xs font-bold ' + (isM ? 'bg-[#0B2A57]' : 'bg-[#EAF2FF]');
-
-  $('#rp-desk').innerHTML = `${ic('search', 'w-3.5 h-3.5')}<span>Pencari</span>`;
-  $('#rm-desk').innerHTML = `${ic('briefcase', 'w-3.5 h-3.5')}<span>Penyedia</span>`;
-  $('#rp-desk').className = 'py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ' + (!isM ? 'bg-white text-ink-900 shadow-xs' : 'text-slate-400 hover:text-white');
-  $('#rm-desk').className = 'py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ' + (isM ? 'bg-[#1F62C8] text-white shadow-xs' : 'text-slate-500 hover:text-ink-900');
-
-  $('#rp-mob').className = 'px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ' + (!isM ? 'bg-[#1F62C8] text-white shadow-xs' : 'text-slate-500');
-  $('#rm-mob').className = 'px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ' + (isM ? 'bg-[#1F62C8] text-white shadow-xs' : 'text-slate-500');
-
-  $('#quick-switch-btn').innerHTML = `${ic('repeat', 'w-3.5 h-3.5')}<span>${isM ? 'Kembali ke Mode Pencari Jasa' : 'Ke Portal Penyedia Jasa'}</span>`;
-  $('#menu-label-desk').textContent = isM ? 'Menu Mitra Penyedia' : 'Menu Pencari Jasa';
-
-  $('#user-box-desk').className = 'p-4 border-t ' + (isM ? 'border-[#CFE0FA]' : 'border-[#CFE0FA]');
-  $('#user-card-inner').className = 'p-3 rounded-xl flex items-center gap-3 border ' + (isM ? 'bg-[#0B2A57] border-[#CFE0FA]' : 'bg-[#EAF2FF] border-[#CFE0FA]');
-  $('#user-name-desk').className = 'text-xs font-bold truncate ' + (isM ? 'text-white' : 'text-ink-900');
-
-  if (!isM) {
-    $('#user-avatar-desk').textContent = 'RP';
-    $('#user-name-desk').textContent = 'Raka Pratama (Pencari)';
-    $('#user-sub-desk').textContent = 'Identitas Anonim: R***';
-  } else {
-    $('#user-avatar-desk').textContent = 'DA';
-    $('#user-name-desk').textContent = 'Dimas Aditya (Mitra)';
-    $('#user-sub-desk').textContent = S.online ? '🟢 Siap Terima Order' : '⏸️ Istirahat Kuliah';
-  }
-
-  const menuList = NAV_MENU[S.mode];
-  const foundMenu = menuList.find(x => x[0] === S.tab);
-  $('#page-title').textContent = S.tab === 'pv_page' ? 'Halaman Detail Penyedia Jasa' : (foundMenu ? foundMenu[3] : 'TugasBantu');
-
-  $('#nav-desk').innerHTML = menuList.map(([k, iconName, shortLbl]) => {
-    const isAct = (S.tab === k) || (S.tab === 'pv_page' && k === 'home');
-    let badge = '';
-    if (k === 'ord') {
-      const cnt = S.o.filter(o => !o.done).length;
-      if (cnt > 0) badge = `<span class="ml-auto text-[11px] px-2 py-0.5 rounded-full font-bold bg-[#1F62C8] text-white">${cnt}</span>`;
+    function ic(name, cls = 'w-4 h-4') {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${cls} shrink-0">${ICONS[name] || ICONS.sparkles}</svg>`;
     }
-    if (k === 'feed' && S.j.length > 0) {
-      badge = `<span class="ml-auto text-[11px] px-2 py-0.5 rounded-full font-bold bg-[#1F62C8] text-white">${S.j.length}</span>`;
+
+    const ST = ['Menunggu Konfirmasi', 'Diterima Mitra', 'Sedang Dikerjakan', 'Selesai'];
+    const AB = ['Terima Pesanan', 'Mulai Pengerjaan', 'Tandai Selesai'];
+
+    const P = [
+      { id: 1, name: 'Dimas Aditya', fak: 'Fakultas Teknik', org: 'Himpunan Mahasiswa Mesin', cat: 'Antar', rate: 4.9, rv: 84, price: 8000, unit: 'per pengantaran', boost: 1, avail: 'Siap Menerima Order (Kosong s.d. 17.00)', eta: '< 25 menit', bio: 'Antar makanan, paket, dan dokumen laporan di area kampus. Same-day delivery, hafal seluruh gedung kuliah dan dekanat.', specs: ['Antar dokumen & berkas akademik', 'Ambil paket di gerbang/pos satpam', 'Titip beli makanan kantin/sekitar kampus'], rev: [['Nina S.', 'Cepat dan sopan, paket aman sampai gedung kuliah.'], ['Reza', 'Tepat waktu, harga ramah kantong mahasiswa.']], lat: -7.9638, lng: 112.6192, locName: 'Fakultas Teknik UM (Gedung G4)', isSim: true },
+      { id: 2, name: 'Alya Putri', fak: 'Fakultas Ekonomi & Bisnis', org: 'BEM FEB', cat: 'Antre', rate: 4.8, rv: 61, price: 15000, unit: 'per antrean', boost: 1, avail: 'Siap Menerima Order (Kosong s.d. 16.00)', eta: 'Update tiap 15 mnt', bio: 'Jasa titip antre fotokopi, legalisir dekanat, loket administrasi akademik, dan antrean kantin saat jam istirahat padat.', specs: ['Antre loket akademik & kemahasiswaan', 'Antre cetak/jilid skripsi saat jam sibuk', 'Laporan posisi antrean via live chat'], rev: [['Bayu', 'Antre 1 jam, dikabari progresnya tiap 15 menit. Sangat terbantu.']], lat: -7.9635, lng: 112.6163, locName: 'FEB UM / Kantin B2', isSim: true },
+      { id: 3, name: 'Fikri Ramadhan', fak: 'Fakultas Vokasi', org: 'Komunitas Rider Kampus', cat: 'Angkut', rate: 4.7, rv: 47, price: 25000, unit: 'per angkutan', boost: 0, avail: 'Siap Menerima Order (Sore & Akhir Pekan)', eta: 'Motor Box + Tali', bio: 'Bantu angkut barang pindahan kos, galon, koper, dan kardus besar menggunakan motor dengan rak boks pengaman.', specs: ['Pindahan kamar kos sekitar kampus', 'Angkut koper ke stasiun/terminal', 'Bantuan angkat barang ke lantai 2/3'], rev: [['Sinta', 'Barang pindahan kos aman semua tanpa lecet.']], lat: -7.9585, lng: 112.6120, locName: 'Pangkalan Sigura-gura / Gerbang Barat UM', isSim: true },
+      { id: 4, name: 'Salsa Wijaya', fak: 'FISIP', org: 'Koperasi Mahasiswa', cat: 'Antar', rate: 4.8, rv: 39, price: 7000, unit: 'per pengantaran', boost: 0, avail: 'Siap Menerima Order (Pagi - Sore)', eta: '< 30 menit', bio: 'Antar jemput laundry, makanan, dan buku perpustakaan dari area kos putri/putra ke dalam area kampus.', specs: ['Ambil & antar laundry kos', 'Pengembalian buku perpustakaan pusat', 'Jastip alat tulis & print mendadak'], rev: [['Dika', 'Makanan masih hangat saat sampai di perpustakaan.']], lat: -7.9628, lng: 112.6172, locName: 'Perpustakaan Pusat UM', isSim: true },
+      { id: 5, name: 'Bagas Tama', fak: 'Fakultas Ilmu Komputer', org: 'Panitia Dies Natalis', cat: 'Angkut', rate: 4.6, rv: 28, price: 30000, unit: 'per angkutan', boost: 0, avail: 'Siap Menerima Order (Fleksibel)', eta: 'Kapasitas Besar', bio: 'Spesialis angkut perlengkapan acara organisasi mahasiswa (UKM/Himpunan): banner, kursi lipat, sound portable, dan dus konsumsi.', specs: ['Logistik kepanitiaan & organisasi kampus', 'Angkut peralatan pameran/bazar', 'Bantuan bongkar muat di lokasi acara'], rev: [['Laras', 'Logistik acara himpunan jadi jauh lebih lancar.']], lat: -7.9645, lng: 112.6185, locName: 'Workshop Lab Teknik UM', isSim: true },
+      { id: 6, name: 'Nadia Kusuma', fak: 'Fakultas Ilmu Budaya', org: 'Duta Kampus', cat: 'Antre', rate: 4.9, rv: 52, price: 12000, unit: 'per antrean', boost: 0, avail: 'Siap Menerima Order (Jam Kerja)', eta: 'Amanah & Rapi', bio: 'Titip antre cetak revisi skripsi, pemberkasan wisuda, dan pengambilan dokumen di biro rektorat.', specs: ['Antre jilid hard-cover skripsi', 'Urut berkas daftar ulang/wisuda', 'Nota fisik difotokan secara transparan'], rev: [['Hafiz', 'Rapi dan amanah, nota fisik langsung difotokan lewat chat.']], lat: -7.9624, lng: 112.6181, locName: 'Graha Rektorat UM', isSim: true }
+    ];
+
+    // Daftar Titik Acuan Lokasi Kampus Universitas Negeri Malang (Fallback Manual)
+    const UM_PRESETS = [
+      { name: 'Perpustakaan Pusat UM (Gedung C1)', lat: -7.9630, lng: 112.6175, desc: 'Pusat Kampus 1 UM Jl. Semarang (Titik Default)' },
+      { name: 'Graha Cakrawala UM (Graca)', lat: -7.9610, lng: 112.6150, desc: 'Gedung Serbaguna & Olahraga UM' },
+      { name: 'Gerbang Utama Jl. Semarang', lat: -7.9605, lng: 112.6180, desc: 'Pintu Masuk Utama Depan Rektorat UM' },
+      { name: 'Graha Rektorat UM', lat: -7.9625, lng: 112.6180, desc: 'Pusat Administrasi & Layanan Birokrasi' },
+      { name: 'Fakultas Teknik UM (Gedung G4/G5)', lat: -7.9638, lng: 112.6192, desc: 'Area Fakultas Teknik & Lab Mesin' },
+      { name: 'FEB UM & Kantin B2', lat: -7.9635, lng: 112.6163, desc: 'Fakultas Ekonomi dan Bisnis' },
+      { name: 'Kosan Area Sumbersari / Sigura-gura', lat: -7.9580, lng: 112.6110, desc: 'Kawasan Kos Mahasiswa Sekitar Kampus' }
+    ];
+
+    // Perhitungan Jarak Rumus Haversine (Satuan Kilometer)
+    function calcDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
     }
-    const itemCls = isM
-      ? (isAct ? 'bg-[#1F62C8] text-white font-bold' : 'text-slate-300 hover:bg-[#0B2A57] hover:text-white')
-      : (isAct ? 'bg-[#1F62C8] text-white font-bold' : 'text-slate-600 hover:bg-[#EAF2FF] hover:text-ink-900');
-    return `<button type="button" class="nav-item ${itemCls}" onclick="goTab('${k}')">
+
+    // Format Tampilan Jarak (meter jika < 1 km, km jika >= 1 km)
+    function formatDistance(distKm) {
+      if (distKm === undefined || isNaN(distKm)) return '-';
+      if (distKm < 1) {
+        const m = Math.round(distKm * 1000);
+        return `${m} m`;
+      }
+      return `${distKm.toFixed(1)} km`;
+    }
+
+    const ADS = [
+      { id: 'ad1', ic: 'printer', title: 'Print Kilat Kampus', desc: 'Diskon 10% cetak laporan & jilid skripsi', tag: 'Mitra Lokal', code: 'TUGASPRINT10', loc: 'Jl. Lingkar Kampus No. 12' },
+      { id: 'ad2', ic: 'book', title: 'Fotokopi Koperasi Mahasiswa', desc: 'Paket jilid hard-cover mulai Rp15.000', tag: 'Populer', code: 'KOPMAHEMAT', loc: 'Gedung Student Center Lt. 1' },
+      { id: 'ad3', ic: 'coffee', title: 'Kafe Tugas & Diskusi', desc: 'Kopi susu mahasiswa Rp8.000 + WiFi', tag: 'Sponsor', code: 'KOPITUGAS8K', loc: 'Samping Perpustakaan Pusat' }
+    ];
+
+    const S = {
+      mode: 'p',
+      tab: 'home',
+      selectedPv: 1,
+      cat: 'Semua',
+      q: '',
+      w: 50000,
+      v: 'Terverifikasi',
+      online: true,
+      myBoost: true,
+      n: 1001,
+      r: 5,
+      // State Lokasi Pengguna untuk Fitur Nearby (Default: Perpustakaan Pusat UM)
+      userLoc: {
+        lat: -7.9630,
+        lng: 112.6175,
+        name: 'Perpustakaan Pusat UM',
+        source: 'preset',
+        isGpsActive: false,
+        presetIndex: 0
+      },
+      c: [[0, 'Halo! Tim Moderasi & CS TugasBantu online. Ada yang bisa kami bantu terkait pesanan atau keamanan dana Escrow kamu?']],
+      j: [
+        { id: 'R1', who: 'N***', org: 'Pengurus BEM', svc: 'Antar dokumen proposal ke Gedung Dekanat Teknik', price: 10000, loc: 'Perpustakaan Pusat → Fakultas Teknik', when: 'Hari ini, 30 menit lagi' },
+        { id: 'R2', who: 'F***', org: 'Mahasiswa Tingkat Akhir', svc: 'Antre fotokopi dan jilid hard-cover laporan skripsi (3 rangkap)', price: 20000, loc: 'Fotokopi Gerbang Utama', when: 'Hari ini, 15.30 WIB' },
+        { id: 'R3', who: 'A***', org: 'Panitia Futsal Kampus', svc: 'Angkut 4 dus air mineral & perlengkapan medis ke GOR Kampus', price: 25000, loc: 'Sekretariat UKM → GOR Kampus', when: 'Hari ini, 16.15 WIB' }
+      ],
+      o: [
+        { id: 'TB-1001', pv: P[0], svc: 'Antar paket dokumen ke Gedung Fakultas Teknik', loc: 'Gedung Fakultas Teknik', when: 'Hari ini, 14.00 WIB', price: 8000, pay: 'QRIS', st: 2, rev: 0, disp: '', done: 0, who: 'R*** (Anonim)' }
+      ]
+    };
+
+    const NAV_MENU = {
+      p: [
+        ['home', 'compass', 'Eksplorasi', 'Eksplorasi Jasa Kampus'],
+        ['ord', 'package', 'Pesanan', 'Pesanan & Escrow Saya'],
+        ['chat', 'chat', 'Bantuan', 'Live Chat & Mediasi Pelanggan'],
+        ['prof', 'user', 'Profil', 'Profil & Privasi Anonim']
+      ],
+      m: [
+        ['feed', 'inbox', 'Order Masuk', 'Portal Penyedia: Order Masuk'],
+        ['job', 'briefcase', 'Pekerjaan', 'Pekerjaan Aktif Mitra'],
+        ['wal', 'wallet', 'Dompet', 'Dompet & Komisi Escrow'],
+        ['boost', 'zap', 'Boost & Verif', 'Boost Prioritas & Verifikasi Mitra']
+      ]
+    };
+
+    function toast(m) {
+      const t = $('#t');
+      t.innerHTML = `${ic('sparkles', 'w-4 h-4 text-[#1F62C8]')}<span>${m}</span>`;
+      t.classList.remove('hidden');
+      clearTimeout(S.tt);
+      S.tt = setTimeout(() => t.classList.add('hidden'), 3000);
+    }
+
+    function showModal(h) {
+      $('#m').innerHTML = `<div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-[#CFE0FA]">${h}</div>`;
+      $('#m').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      $('#m').classList.add('hidden');
+    }
+
+    // Fungsi Pergantian Mode (Bebas Konflik DOM)
+    function switchMode(m) {
+      S.mode = m;
+      S.tab = m === 'p' ? 'home' : 'feed';
+      render();
+      toast(m === 'p' ? 'Beralih ke Mode Pencari Jasa' : 'Beralih ke Portal Mitra Penyedia Jasa');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goTab(k) {
+      S.tab = k;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openProviderPage(id) {
+      S.selectedPv = id;
+      S.tab = 'pv_page';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function render() {
+      const isM = S.mode === 'm';
+
+      $('#brand-icon-desktop').innerHTML = ic('handshake', 'w-5 h-5');
+      $('#brand-icon-mob').innerHTML = ic('handshake', 'w-5 h-5');
+      $('#escrow-pill').innerHTML = `${ic('shield', 'w-3.5 h-3.5 text-[#2EB67D]')}<span>${isM ? 'Mode Mitra Terverifikasi' : 'Escrow & Privasi Aktif'}</span>`;
+
+      // Ubah Tema Sidebar saat Mode Penyedia Aktif agar terlihat jelas perbedaannya
+      $('#sidebar-desk').className = isM
+        ? 'hidden lg:flex lg:w-72 bg-ink-900 text-white border-r border-[#CFE0FA] shrink-0 flex-col justify-between sticky top-0 h-screen z-30 transition-colors duration-200'
+        : 'hidden lg:flex lg:w-72 bg-white text-ink-900 border-r border-[#CFE0FA] shrink-0 flex-col justify-between sticky top-0 h-screen z-30 transition-colors duration-200';
+
+      $('#brand-box-desk').className = 'px-6 py-5 flex items-center gap-3 border-b ' + (isM ? 'border-[#CFE0FA]' : 'border-[#CFE0FA]');
+      $('#brand-title-desk').className = 'font-extrabold text-lg tracking-tight leading-none ' + (isM ? 'text-white' : 'text-ink-900');
+      $('#role-badge-desk').textContent = isM ? 'Mitra' : 'Kampus';
+      $('#role-badge-desk').className = 'text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ' + (isM ? 'bg-[#1F62C8] text-white' : 'bg-[#EAF2FF] text-[#1F62C8]');
+      $('#mob-badge-role').textContent = isM ? 'Mitra' : 'Pencari';
+      $('#switcher-wrap-desk').className = 'p-1 rounded-xl grid grid-cols-2 gap-1 text-xs font-bold ' + (isM ? 'bg-[#0B2A57]' : 'bg-[#EAF2FF]');
+
+      $('#rp-desk').innerHTML = `${ic('search', 'w-3.5 h-3.5')}<span>Pencari</span>`;
+      $('#rm-desk').innerHTML = `${ic('briefcase', 'w-3.5 h-3.5')}<span>Penyedia</span>`;
+      $('#rp-desk').className = 'py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ' + (!isM ? 'bg-white text-ink-900 shadow-xs' : 'text-slate-400 hover:text-white');
+      $('#rm-desk').className = 'py-2 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ' + (isM ? 'bg-[#1F62C8] text-white shadow-xs' : 'text-slate-500 hover:text-ink-900');
+
+      $('#rp-mob').className = 'px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ' + (!isM ? 'bg-[#1F62C8] text-white shadow-xs' : 'text-slate-500');
+      $('#rm-mob').className = 'px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ' + (isM ? 'bg-[#1F62C8] text-white shadow-xs' : 'text-slate-500');
+
+      $('#quick-switch-btn').innerHTML = `${ic('repeat', 'w-3.5 h-3.5')}<span>${isM ? 'Kembali ke Mode Pencari Jasa' : 'Ke Portal Penyedia Jasa'}</span>`;
+      $('#menu-label-desk').textContent = isM ? 'Menu Mitra Penyedia' : 'Menu Pencari Jasa';
+
+      $('#user-box-desk').className = 'p-4 border-t ' + (isM ? 'border-[#CFE0FA]' : 'border-[#CFE0FA]');
+      $('#user-card-inner').className = 'p-3 rounded-xl flex items-center gap-3 border ' + (isM ? 'bg-[#0B2A57] border-[#CFE0FA]' : 'bg-[#EAF2FF] border-[#CFE0FA]');
+      $('#user-name-desk').className = 'text-xs font-bold truncate ' + (isM ? 'text-white' : 'text-ink-900');
+
+      if (!isM) {
+        $('#user-avatar-desk').textContent = 'RP';
+        $('#user-name-desk').textContent = 'Raka Pratama (Pencari)';
+        $('#user-sub-desk').textContent = 'Identitas Anonim: R***';
+      } else {
+        $('#user-avatar-desk').textContent = 'DA';
+        $('#user-name-desk').textContent = 'Dimas Aditya (Mitra)';
+        $('#user-sub-desk').textContent = S.online ? '🟢 Siap Terima Order' : '⏸️ Istirahat Kuliah';
+      }
+
+      const menuList = NAV_MENU[S.mode];
+      const foundMenu = menuList.find(x => x[0] === S.tab);
+      $('#page-title').textContent = S.tab === 'pv_page' ? 'Halaman Detail Penyedia Jasa' : (foundMenu ? foundMenu[3] : 'TugasBantu');
+
+      $('#nav-desk').innerHTML = menuList.map(([k, iconName, shortLbl]) => {
+        const isAct = (S.tab === k) || (S.tab === 'pv_page' && k === 'home');
+        let badge = '';
+        if (k === 'ord') {
+          const cnt = S.o.filter(o => !o.done).length;
+          if (cnt > 0) badge = `<span class="ml-auto text-[11px] px-2 py-0.5 rounded-full font-bold bg-[#1F62C8] text-white">${cnt}</span>`;
+        }
+        if (k === 'feed' && S.j.length > 0) {
+          badge = `<span class="ml-auto text-[11px] px-2 py-0.5 rounded-full font-bold bg-[#1F62C8] text-white">${S.j.length}</span>`;
+        }
+        const itemCls = isM
+          ? (isAct ? 'bg-[#1F62C8] text-white font-bold' : 'text-slate-300 hover:bg-[#0B2A57] hover:text-white')
+          : (isAct ? 'bg-[#1F62C8] text-white font-bold' : 'text-slate-600 hover:bg-[#EAF2FF] hover:text-ink-900');
+        return `<button type="button" class="nav-item ${itemCls}" onclick="goTab('${k}')">
       <span>${ic(iconName, 'w-4 h-4')}</span>
       <span>${shortLbl}</span>
       ${badge}
     </button>`;
-  }).join('');
+      }).join('');
 
-  $('#nav-mob').innerHTML = menuList.map(([k, iconName, shortLbl]) => {
-    const isAct = (S.tab === k) || (S.tab === 'pv_page' && k === 'home');
-    return `<button type="button" onclick="goTab('${k}')" class="flex flex-col items-center justify-center py-1 rounded-xl transition-all cursor-pointer ${isAct ? 'text-[#1F62C8] font-extrabold' : 'text-slate-400 font-medium'}">
+      $('#nav-mob').innerHTML = menuList.map(([k, iconName, shortLbl]) => {
+        const isAct = (S.tab === k) || (S.tab === 'pv_page' && k === 'home');
+        return `<button type="button" onclick="goTab('${k}')" class="flex flex-col items-center justify-center py-1 rounded-xl transition-all cursor-pointer ${isAct ? 'text-[#1F62C8] font-extrabold' : 'text-slate-400 font-medium'}">
       <div class="p-1 rounded-lg ${isAct ? 'bg-[#EAF2FF] text-ink-900' : ''}">${ic(iconName, 'w-4 h-4')}</div>
       <span class="text-[10px] mt-0.5">${shortLbl}</span>
     </button>`;
-  }).join('');
+      }).join('');
 
-  $('#app').innerHTML = V[S.tab]();
-  if (S.tab === 'home') renderProviderList();
-}
+      $('#app').innerHTML = V[S.tab]();
+      if (S.tab === 'home') renderProviderList();
+    }
 
-function trk(o) {
-  const pct = (o.st / (ST.length - 1)) * 100;
-  return `
+    function trk(o) {
+      const pct = (o.st / (ST.length - 1)) * 100;
+      return `
   <div class="my-5 px-1">
     <div class="relative flex justify-between items-center">
       <div class="absolute left-0 top-3.5 w-full h-1 bg-[#CFE0FA] rounded-full"></div>
@@ -349,29 +520,47 @@ function trk(o) {
       `).join('')}
     </div>
   </div>`;
-}
+    }
 
-const V = {
-  home() {
-    return `
-    <div class="rounded-2xl bg-ink-900 text-white p-5 sm:p-7 lg:p-8 border border-[#CFE0FA] shadow-xs">
-      <div class="max-w-3xl">
-        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-[11px] sm:text-xs font-semibold text-white mb-3.5">
-          ${ic('zap', 'w-3.5 h-3.5')} <span>Layanan Same-Day Khusus Area Kampus</span>
+    const V = {
+      home() {
+        return `
+        <div class="rounded-2xl bg-ink-900 text-white p-5 sm:p-7 lg:p-8 border border-[#CFE0FA] shadow-xs">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 items-center">
+        <div class="xl:col-span-7">
+          <div class="inline-flex items-center gap-1.5 bg-white/10 border border-white/15 rounded-full px-3 py-1 text-[11px] sm:text-xs font-semibold text-white mb-3">
+            ${ic('zap', 'w-3.5 h-3.5')}
+            <span class="sm:hidden">Same-Day di Kampus</span>
+            <span class="hidden sm:inline">Layanan Same-Day Khusus Area Kampus</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
+            <span class="sm:hidden">Butuh bantuan? Serahkan ke rekan mahasiswa.</span>
+            <span class="hidden sm:inline">Antar barang, pindahan kos, atau antre birokrasi? Serahkan ke rekan mahasiswa.</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+            <span class="sm:hidden">Dana aman lewat Escrow, identitas tetap anonim.</span>
+            <span class="hidden sm:inline">Seluruh mitra melewati verifikasi KTM. Dana aman ditahan di rekening bersama (Escrow) hingga tugas beres, dan identitasmu terjaga secara anonim.</span>
+          </p>
+          <div class="mt-4">
+            <button type="button" onclick="switchMode('m')" class="bg-[#1F62C8] hover:bg-[#1954AE] text-white rounded-xl px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer shadow-xs">
+              ${ic('briefcase', 'w-4 h-4')}
+              <span class="sm:hidden">Jadi Penyedia Jasa</span>
+              <span class="hidden sm:inline">Ingin cari penghasilan tambahan? Buka Portal Penyedia →</span>
+            </button>
+          </div>
         </div>
-        
-        <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight leading-snug">
-          Antar, Antre, atau Angkut? Serahkan ke teman kampus.
-        </h2>
-        
-        <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
-          Seluruh mitra melewati verifikasi KTM. Dana aman ditahan di rekening bersama (Escrow) hingga tugas beres, dan identitasmu terjaga secara anonim.
-        </p>
-        
-        <div class="mt-5">
-          <button type="button" onclick="switchMode('m')" class="bg-[#1F62C8] hover:bg-[#1954AE] text-white rounded-xl px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer shadow-xs">
-            ${ic('briefcase', 'w-4 h-4')} Ingin cari penghasilan tambahan? Buka Portal Penyedia →
-          </button>
+
+        <div class="hidden sm:grid xl:col-span-5 grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-[#1F62C8]/15 text-[#1F62C8] flex items-center justify-center mb-2.5">${ic('shield', 'w-5 h-5')}</div>
+            <div class="text-xs sm:text-sm font-bold text-white">100% Dana Escrow</div>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Pembayaran baru diteruskan ke penyedia setelah tugas kamu konfirmasi selesai.</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-[#2EB67D]/15 text-[#2EB67D] flex items-center justify-center mb-2.5">${ic('badge', 'w-5 h-5')}</div>
+            <div class="text-xs sm:text-sm font-bold text-white">Mitra KTM Valid</div>
+            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Mahasiswa aktif terverifikasi dengan sistem rating & ulasan transparan.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -397,9 +586,37 @@ const V = {
       </div>
     </div>
 
+    <!-- BAR LOKASI PENGGUNA (FITUR NEARBY / JARAK TERDEKAT) -->
+    <div class="mt-6 bg-[#EAF2FF] border border-[#CFE0FA] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl ${S.userLoc.isGpsActive ? 'bg-[#2EB67D] text-white' : 'bg-[#1F62C8] text-white'} flex items-center justify-center shrink-0 shadow-xs">
+          ${ic(S.userLoc.isGpsActive ? 'compass' : 'pin', 'w-5 h-5')}
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="text-xs sm:text-sm font-extrabold text-ink-900 truncate">Lokasi Acuan: ${S.userLoc.name}</span>
+            <span class="text-[10px] font-bold ${S.userLoc.isGpsActive ? 'bg-[#2EB67D]/15 text-[#2EB67D] border border-[#2EB67D]/30' : 'bg-white text-[#1F62C8] border border-[#CFE0FA]'} px-2.5 py-0.5 rounded-full shrink-0">
+              ${S.userLoc.isGpsActive ? '🟢 GPS Terhubung' : '📍 Titik Acuan Kampus UM'}
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">
+            Daftar mitra otomatis diurutkan dari jarak paling dekat ke posisimu (Simulasi Area Kampus UM).
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openLocationPickerModal()" class="btn-ghost text-xs py-2 px-3 shadow-2xs">
+          ${ic('pin', 'w-3.5 h-3.5 text-[#1F62C8]')} <span>Pilih Titik Kampus</span>
+        </button>
+        <button type="button" onclick="detectUserGPS()" class="btn-primary text-xs py-2 px-3.5">
+          ${ic('compass', 'w-3.5 h-3.5')} <span>Deteksi GPS Saya</span>
+        </button>
+      </div>
+    </div>
+
     <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-3">
       <div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0">
-        ${[['Semua','sparkles'],['Antar','bike'],['Angkut','truck'],['Antre','clock']].map(([c, iconName]) => `
+        ${[['Semua', 'sparkles'], ['Antar', 'bike'], ['Angkut', 'truck'], ['Antre', 'clock']].map(([c, iconName]) => `
           <button type="button" onclick="S.cat='${c}';render()" class="px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${S.cat === c ? 'bg-ink-900 text-white shadow-xs' : 'bg-white text-slate-600 border border-[#CFE0FA] hover:bg-[#EAF2FF]'}">
             <span class="${S.cat === c ? 'text-[#1F62C8]' : 'text-slate-400'}">${ic(iconName, 'w-3.5 h-3.5')}</span>
             <span>${c}</span>
@@ -414,16 +631,21 @@ const V = {
 
     <div class="mt-5">
       <div class="flex items-center justify-between mb-3.5">
-        <h3 class="font-bold text-sm sm:text-base text-ink-900">Mitra Mahasiswa Tersedia</h3>
-        <span class="text-[11px] text-slate-500 font-medium">Klik kartu untuk membuka Halaman Penyedia</span>
+        <div>
+          <h3 class="font-bold text-sm sm:text-base text-ink-900">Mitra Mahasiswa Terdekat</h3>
+          <p class="text-[11px] text-slate-500">Menampilkan mitra diurutkan berdasarkan jarak terdekat dari lokasi kamu</p>
+        </div>
+        <span class="text-[11px] text-[#1F62C8] font-bold bg-[#EAF2FF] border border-[#CFE0FA] px-2.5 py-1 rounded-full shrink-0">
+          📍 Urutan Terdekat
+        </span>
       </div>
       <div id="pl" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
     </div>`;
-  },
+      },
 
-  pv_page() {
-    const p = P.find(x => x.id === S.selectedPv) || P[0];
-    return `
+      pv_page() {
+        const p = P.find(x => x.id === S.selectedPv) || P[0];
+        return `
     <div class="max-w-4xl mx-auto">
       <button type="button" onclick="goTab('home')" class="btn-ghost mb-4">
         ${ic('arrowLeft', 'w-4 h-4')} <span>Kembali ke Daftar Mitra</span>
@@ -440,8 +662,14 @@ const V = {
                 ${p.boost ? `<span class="inline-flex items-center gap-1 bg-[#FFC72C] text-[#0B2A57] px-2.5 py-0.5 rounded-full text-xs font-bold">${ic('zap', 'w-3 h-3')} Mitra Prioritas</span>` : ''}
               </div>
               <p class="text-xs sm:text-sm text-slate-600 font-medium mt-1">${p.fak} • Aktif di ${p.org}</p>
-              <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2EB67D] bg-[#EAF2FF] px-2.5 py-1 rounded-lg mt-2">
-                <span class="w-2 h-2 rounded-full bg-[#EAF2FF]0"></span> ${p.avail}
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2EB67D] bg-[#EAF2FF] px-2.5 py-1 rounded-lg">
+                  <span class="w-2 h-2 rounded-full bg-[#2EB67D]"></span> ${p.avail}
+                </div>
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1F62C8] bg-[#EAF2FF] border border-[#CFE0FA] px-2.5 py-1 rounded-lg">
+                  ${ic('pin', 'w-3.5 h-3.5 text-[#1F62C8]')}
+                  <span>${p.locName} • <strong>${formatDistance(calcDistance(S.userLoc.lat, S.userLoc.lng, p.lat, p.lng))}</strong> dari lokasi acuan</span>
+                </div>
               </div>
             </div>
           </div>
@@ -506,11 +734,11 @@ const V = {
         </div>
       </div>
     </div>`;
-  },
+      },
 
-  ord() {
-    const a = S.o.filter(o => !o.done), h = S.o.filter(o => o.done);
-    return `
+      ord() {
+        const a = S.o.filter(o => !o.done), h = S.o.filter(o => o.done);
+        return `
     <div>
       <div class="mb-4">
         <h2 class="font-bold text-lg text-ink-900">Pesanan Berjalan (${a.length})</h2>
@@ -540,10 +768,10 @@ const V = {
         </div>
       `).join('')}</div>` : '<div class="card p-6 text-center text-xs text-slate-500">Belum ada riwayat pesanan selesai.</div>'}
     </div>`;
-  },
+      },
 
-  chat() {
-    return `
+      chat() {
+        return `
     <div class="max-w-3xl mx-auto card overflow-hidden flex flex-col h-[520px]">
       <div class="p-4 sm:px-6 bg-white border-b border-[#CFE0FA] flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-ink-900 text-white flex items-center justify-center">${ic('chat', 'w-5 h-5')}</div>
@@ -560,10 +788,10 @@ const V = {
         <button class="btn-primary shrink-0 px-5">Kirim</button>
       </form>
     </div>`;
-  },
+      },
 
-  prof() {
-    return `
+      prof() {
+        return `
     <div class="max-w-2xl mx-auto">
       <div class="card p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-[#CFE0FA]">
@@ -596,11 +824,11 @@ const V = {
         </div>
       </div>
     </div>`;
-  },
+      },
 
-  // ==================== PORTAL MITRA PENYEDIA JASA ====================
-  feed() {
-    return `
+      // ==================== PORTAL MITRA PENYEDIA JASA ====================
+      feed() {
+        return `
     <div class="rounded-2xl bg-ink-900 text-white p-5 sm:p-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-[#CFE0FA]">
       <div class="flex items-center gap-4">
         <div class="w-14 h-14 rounded-2xl bg-[#1F62C8] text-white flex items-center justify-center text-xl font-extrabold shrink-0">DA</div>
@@ -633,7 +861,7 @@ const V = {
         <div class="w-11 h-11 rounded-xl bg-[#EAF2FF] border border-[#CFE0FA] text-[#2EB67D] flex items-center justify-center">${ic('briefcase', 'w-5 h-5')}</div>
         <div>
           <div class="text-xs text-slate-500 font-medium">Status Pekerjaan</div>
-          <div class="text-xl font-extrabold text-ink-900 tabular">${S.o.filter(o=>!o.done).length} Aktif • ${S.o.filter(o=>o.done).length} Selesai</div>
+          <div class="text-xl font-extrabold text-ink-900 tabular">${S.o.filter(o => !o.done).length} Aktif • ${S.o.filter(o => o.done).length} Selesai</div>
         </div>
       </div>
       <div class="card p-5 flex items-center gap-3.5 cursor-pointer" onclick="goTab('boost')">
@@ -668,11 +896,11 @@ const V = {
         </div>
       </div>
     `).join('')}</div>` : `<div class="card p-8 text-center text-xs text-slate-500">Semua permintaan masuk sudah diambil. Cek menu Pekerjaan.</div>`}`;
-  },
+      },
 
-  job() {
-    const a = S.o.filter(o => !o.done);
-    return `
+      job() {
+        const a = S.o.filter(o => !o.done);
+        return `
     <div class="mb-4">
       <h2 class="font-bold text-lg text-ink-900">Pekerjaan Aktif Mitra (${a.length})</h2>
       <p class="text-xs text-slate-500">Perbarui tahapan pekerjaan untuk mencairkan dana dari sistem Escrow</p>
@@ -684,7 +912,7 @@ const V = {
             <span class="text-xs font-bold text-slate-400 tabular">${o.id} • Pemesan: ${o.who}</span>
             <h3 class="font-bold text-base text-ink-900 mt-0.5">${o.svc}</h3>
           </div>
-          <span class="${o.st===0 ? 'bg-[#FFC72C] text-[#0B2A57]' : o.st===3 ? 'bg-[#2EB67D] text-white' : 'bg-[#EAF2FF] text-[#0B2A57]'} px-3 py-1 rounded-full text-xs font-bold">${ST[o.st]}</span>
+          <span class="${o.st === 0 ? 'bg-[#FFC72C] text-[#0B2A57]' : o.st === 3 ? 'bg-[#2EB67D] text-white' : 'bg-[#EAF2FF] text-[#0B2A57]'} px-3 py-1 rounded-full text-xs font-bold">${ST[o.st]}</span>
         </div>
         <div class="grid grid-cols-2 gap-2 my-3 text-xs text-slate-600">
           <div>📍 ${o.loc}</div>
@@ -703,11 +931,11 @@ const V = {
         `}
       </div>
     `).join('')}</div>` : `<div class="card p-8 text-center text-xs text-slate-500">Belum ada pekerjaan aktif.</div>`}`;
-  },
+      },
 
-  wal() {
-    const d = S.o.filter(o => o.done), e = S.o.filter(o => !o.done).reduce((s, o) => s + o.price, 0);
-    return `
+      wal() {
+        const d = S.o.filter(o => o.done), e = S.o.filter(o => !o.done).reduce((s, o) => s + o.price, 0);
+        return `
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       <div class="rounded-2xl bg-ink-900 text-white p-6 flex flex-col justify-between">
         <div>
@@ -735,10 +963,10 @@ const V = {
         </div>
       </div>
     </div>`;
-  },
+      },
 
-  boost() {
-    return `
+      boost() {
+        return `
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div class="card p-6 flex flex-col justify-between">
         <div>
@@ -768,15 +996,32 @@ const V = {
         <button type="button" onclick="openProviderPage(1)" class="btn-primary w-full mt-5 py-3">Lihat Halaman Profil Publik Saya</button>
       </div>
     </div>`;
-  }
-};
+      }
+    };
 
-function renderProviderList() {
-  P[0].boost = S.myBoost ? 1 : 0;
-  const l = P.filter(p => (S.cat === 'Semua' || p.cat === S.cat) && (p.name + p.cat + p.fak + p.bio).toLowerCase().includes(S.q.toLowerCase())).sort((a, b) => b.boost - a.boost);
-  const el = $('#pl');
-  if (!el) return;
-  el.innerHTML = l.map(p => `
+    function renderProviderList() {
+      P[0].boost = S.myBoost ? 1 : 0;
+
+      // 1. Hitung jarak setiap mitra ke lokasi pengguna saat ini (Haversine Formula)
+      P.forEach(p => {
+        p.distance = calcDistance(S.userLoc.lat, S.userLoc.lng, p.lat, p.lng);
+      });
+
+      // 2. Filter berdasarkan kategori dan teks pencarian, lalu urutkan dari jarak terdekat (Nearby)
+      const l = P.filter(p =>
+        (S.cat === 'Semua' || p.cat === S.cat) &&
+        (p.name + p.cat + p.fak + p.bio + (p.locName || '')).toLowerCase().includes(S.q.toLowerCase())
+      ).sort((a, b) => a.distance - b.distance);
+
+      const el = $('#pl');
+      if (!el) return;
+
+      if (!l.length) {
+        el.innerHTML = `<div class="col-span-full card p-8 text-center text-xs text-slate-500">Tidak ada mitra yang cocok dengan filter atau kata kunci pencarian.</div>`;
+        return;
+      }
+
+      el.innerHTML = l.map(p => `
     <div class="card card-hover p-5 flex flex-col justify-between cursor-pointer" onclick="openProviderPage(${p.id})">
       <div>
         <div class="flex items-start justify-between gap-3">
@@ -792,12 +1037,22 @@ function renderProviderList() {
           </div>
           <div class="bg-[#EAF2FF] border border-[#CFE0FA] text-[#0B2A57] px-2 py-1 rounded-lg text-xs font-bold"><span class="text-[#FFC72C]">★</span> ${p.rate}</div>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 mt-3.5">
+
+        <!-- BADGE JARAK MITRA TERDEKAT (NEARBY FEATURE) -->
+        <div class="mt-3 flex items-center gap-1.5 text-xs font-semibold text-[#1F62C8] bg-[#EAF2FF] px-2.5 py-1.5 rounded-xl border border-[#CFE0FA]">
+          ${ic('pin', 'w-3.5 h-3.5 text-[#1F62C8]')}
+          <span class="font-extrabold text-ink-900">${formatDistance(p.distance)}</span>
+          <span class="text-slate-400">•</span>
+          <span class="text-slate-600 truncate">${p.locName}</span>
+          <span class="text-[9px] text-slate-400 font-normal ml-auto shrink-0">(Simulasi)</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
           <span class="bg-[#EAF2FF] text-slate-700 px-2.5 py-0.5 rounded-md text-[11px] font-bold">${p.cat}</span>
           ${p.boost ? `<span class="bg-[#FFC72C] text-[#0B2A57] px-2.5 py-0.5 rounded-md text-[11px] font-bold inline-flex items-center gap-1">${ic('zap', 'w-3 h-3')} Mitra Prioritas</span>` : ''}
           <span class="text-[11px] text-slate-400 ml-auto">${p.rv} ulasan</span>
         </div>
-        <p class="text-xs text-slate-600 mt-3 line-clamp-2">${p.bio}</p>
+        <p class="text-xs text-slate-600 mt-2.5 line-clamp-2">${p.bio}</p>
       </div>
       <div class="pt-4 mt-4 border-t border-[#CFE0FA] flex items-center justify-between">
         <div>
@@ -811,11 +1066,98 @@ function renderProviderList() {
       </div>
     </div>
   `).join('');
-}
+    }
 
-function showAd(id) {
-  const a = ADS.find(x => x.id === id);
-  showModal(`
+    // Modal Pemilihan Titik Lokasi Kampus UM (Fallback Manual)
+    function openLocationPickerModal() {
+      showModal(`
+        <div class="flex justify-between items-center pb-3 border-b border-[#CFE0FA]">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-[#EAF2FF] text-[#1F62C8] flex items-center justify-center">${ic('pin', 'w-4 h-4')}</div>
+            <div>
+              <h3 class="font-extrabold text-base text-ink-900">Pilih Titik Lokasi Pengguna</h3>
+              <p class="text-[11px] text-slate-500">Universitas Negeri Malang (Kampus 1)</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()">${ic('x', 'w-5 h-5')}</button>
+        </div>
+        
+        <div class="my-4">
+          <p class="text-xs text-slate-600 mb-3">
+            Pilih titik acuan seputar area kampus UM untuk menghitung jarak terdekat ke setiap mitra:
+          </p>
+          <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
+            ${UM_PRESETS.map((p, idx) => `
+              <div onclick="setManualPreset(${idx});closeModal()" class="p-3 rounded-xl border ${!S.userLoc.isGpsActive && S.userLoc.presetIndex === idx ? 'border-[#1F62C8] bg-[#EAF2FF]' : 'border-[#CFE0FA] bg-white hover:bg-[#EAF2FF]/50'} cursor-pointer transition flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="font-bold text-xs text-ink-900 truncate">${p.name}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${p.desc}</div>
+                </div>
+                ${!S.userLoc.isGpsActive && S.userLoc.presetIndex === idx ? `<span class="text-[#1F62C8] font-bold text-xs shrink-0">Aktif ✓</span>` : `<span class="text-xs text-slate-400 font-semibold shrink-0">Pilih</span>`}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-[#CFE0FA] flex gap-2">
+          <button type="button" onclick="detectUserGPS();closeModal()" class="btn-primary flex-1 text-xs py-2.5">
+            ${ic('compass', 'w-3.5 h-3.5')} <span>Gunakan GPS Asli Browser</span>
+          </button>
+          <button type="button" onclick="closeModal()" class="btn-ghost text-xs py-2.5">Tutup</button>
+        </div>
+      `);
+    }
+
+    // Set Manual Preset Lokasi Acuan Kampus
+    function setManualPreset(index, showToastMsg = true) {
+      const p = UM_PRESETS[index] || UM_PRESETS[0];
+      S.userLoc = {
+        lat: p.lat,
+        lng: p.lng,
+        name: p.name,
+        source: 'preset',
+        isGpsActive: false,
+        presetIndex: index
+      };
+      if (showToastMsg) toast(`Titik acuan diubah ke: ${p.name}`);
+      render();
+    }
+
+    // Deteksi Lokasi Menggunakan Geolocation API Browser
+    function detectUserGPS() {
+      if (!navigator.geolocation) {
+        toast('Browser ini tidak mendukung Geolocation API');
+        return;
+      }
+      toast('Mendeteksi lokasi dari GPS browser...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          S.userLoc = {
+            lat: latitude,
+            lng: longitude,
+            name: `GPS Browser (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`,
+            source: 'gps',
+            isGpsActive: true
+          };
+          toast('Lokasi GPS aktif! Jarak mitra diperbarui.');
+          render();
+        },
+        (err) => {
+          let msg = 'Izin GPS ditolak/tidak aktif.';
+          if (err.code === 2) msg = 'Posisi GPS tidak dapat ditemukan.';
+          if (err.code === 3) msg = 'Waktu deteksi GPS habis (timeout).';
+          toast(msg + ' Beralih ke titik manual UM.');
+          setManualPreset(0, false);
+          render();
+        },
+        { enableHighAccuracy: true, timeout: 7000, maximumAge: 30000 }
+      );
+    }
+
+    function showAd(id) {
+      const a = ADS.find(x => x.id === id);
+      showModal(`
     <div class="flex justify-between items-center pb-3 border-b border-[#CFE0FA]">
       <span class="text-xs font-bold bg-[#EAF2FF] text-[#1F62C8] px-2.5 py-1 rounded">${a.tag}</span>
       <button type="button" onclick="closeModal()">${ic('x', 'w-5 h-5')}</button>
@@ -828,24 +1170,24 @@ function showAd(id) {
     </div>
     <button type="button" class="btn-primary w-full" onclick="closeModal();toast('Voucher disalin!')">Salin Kode Voucher</button>
   `);
-}
+    }
 
-function toggleBoost() {
-  if (!S.myBoost) {
-    if (S.w < 5000) return toast('Saldo tidak cukup');
-    S.w -= 5000;
-    S.myBoost = true;
-    toast('Boost Prioritas Aktif!');
-  } else {
-    S.myBoost = false;
-    toast('Boost Prioritas dinonaktifkan.');
-  }
-  render();
-}
+    function toggleBoost() {
+      if (!S.myBoost) {
+        if (S.w < 5000) return toast('Saldo tidak cukup');
+        S.w -= 5000;
+        S.myBoost = true;
+        toast('Boost Prioritas Aktif!');
+      } else {
+        S.myBoost = false;
+        toast('Boost Prioritas dinonaktifkan.');
+      }
+      render();
+    }
 
-function openBook(id) {
-  const p = P.find(x => x.id === id);
-  showModal(`
+    function openBook(id) {
+      const p = P.find(x => x.id === id);
+      showModal(`
     <div class="flex justify-between items-center pb-3 border-b border-[#CFE0FA]">
       <h3 class="font-extrabold text-lg text-ink-900">Pesan Jasa ${p.cat} — ${p.name}</h3>
       <button type="button" onclick="closeModal()">${ic('x', 'w-5 h-5')}</button>
@@ -875,13 +1217,13 @@ function openBook(id) {
     </div>
     <button type="button" class="btn-primary w-full mt-4 py-3" onclick="submitPay(${p.id})">Lanjut Pembayaran Escrow (${rp(p.price)})</button>
   `);
-}
+    }
 
-function submitPay(id) {
-  const p = P.find(x => x.id === id), d = $('#b1').value.trim();
-  if (!d) return toast('Isi detail brief tugas terlebih dahulu');
-  S.tmp = { pv: p, svc: esc(d), loc: $('#b2').value, when: $('#b3').value, pay: document.querySelector('[name=pm]:checked').value, price: p.price, who: $('#b5').checked ? 'R*** (Anonim)' : 'Raka P.' };
-  showModal(`
+    function submitPay(id) {
+      const p = P.find(x => x.id === id), d = $('#b1').value.trim();
+      if (!d) return toast('Isi detail brief tugas terlebih dahulu');
+      S.tmp = { pv: p, svc: esc(d), loc: $('#b2').value, when: $('#b3').value, pay: document.querySelector('[name=pm]:checked').value, price: p.price, who: $('#b5').checked ? 'R*** (Anonim)' : 'Raka P.' };
+      showModal(`
     <div class="text-center">
       <h3 class="font-extrabold text-lg text-ink-900">Pembayaran Escrow via ${S.tmp.pay}</h3>
       <p class="text-xs text-slate-500 mt-1">Total: <strong>${rp(p.price)}</strong></p>
@@ -889,23 +1231,23 @@ function submitPay(id) {
       <button type="button" class="btn-accent w-full py-3" onclick="confirmPaid()">Simulasikan Pembayaran Berhasil</button>
     </div>
   `);
-}
+    }
 
-function confirmPaid() {
-  const t = S.tmp;
-  S.o.unshift({ id: 'TB-' + (++S.n), pv: t.pv, svc: t.svc, loc: t.loc, when: t.when, price: t.price, pay: t.pay, st: 0, rev: 0, disp: '', done: 0, who: t.who });
-  closeModal();
-  toast('Pembayaran berhasil! Dana ditahan di Escrow.');
-  goTab('ord');
-}
+    function confirmPaid() {
+      const t = S.tmp;
+      S.o.unshift({ id: 'TB-' + (++S.n), pv: t.pv, svc: t.svc, loc: t.loc, when: t.when, price: t.price, pay: t.pay, st: 0, rev: 0, disp: '', done: 0, who: t.who });
+      closeModal();
+      toast('Pembayaran berhasil! Dana ditahan di Escrow.');
+      goTab('ord');
+    }
 
-function renderOrderCard(o) {
-  return `
+    function renderOrderCard(o) {
+      return `
   <div class="card p-5 flex flex-col justify-between">
     <div>
       <div class="flex justify-between items-center pb-3 border-b border-[#CFE0FA]">
         <span class="text-xs font-bold text-ink-900">${o.id} • ${o.pv.name}</span>
-        <span class="${o.st===0 ? 'bg-[#FFC72C] text-[#0B2A57]' : o.st===3 ? 'bg-[#2EB67D] text-white' : 'bg-[#EAF2FF] text-[#0B2A57]'} px-2.5 py-0.5 rounded-full text-[11px] font-bold">${ST[o.st]}</span>
+        <span class="${o.st === 0 ? 'bg-[#FFC72C] text-[#0B2A57]' : o.st === 3 ? 'bg-[#2EB67D] text-white' : 'bg-[#EAF2FF] text-[#0B2A57]'} px-2.5 py-0.5 rounded-full text-[11px] font-bold">${ST[o.st]}</span>
       </div>
       <h3 class="font-bold text-base text-ink-900 mt-3">${o.svc}</h3>
       <p class="text-xs text-slate-500 mt-1">${o.loc} • ${o.when}</p>
@@ -921,43 +1263,65 @@ function renderOrderCard(o) {
       ${o.disp[0] === 'D' ? `<button type="button" class="btn-ghost" onclick="resolveDispute('${o.id}')">Selesaikan Mediasi</button>` : ''}
     </div>
   </div>`;
-}
+    }
 
-const findOrd = id => S.o.find(o => o.id === id);
-function advanceOrder(id) { const o = findOrd(id); if (o.st < 3) { o.st++; toast('Status: ' + ST[o.st]); render(); } }
-function requestRev(id) { const o = findOrd(id); o.rev = 1; o.st = 2; toast('Revisi dikirim ke mitra'); render(); }
-function reportDispute(id) { findOrd(id).disp = 'Ditinjau tim moderasi, dana dibekukan'; toast('Sengketa dilaporkan'); render(); }
-function resolveDispute(id) { findOrd(id).disp = 'Selesai dimediasi'; toast('Mediasi selesai'); render(); }
-function releaseEscrow(id) {
-  const o = findOrd(id);
-  if (o.disp[0] === 'D') return toast('Selesaikan mediasi terlebih dahulu');
-  o.done = 1;
-  S.w += Math.round(o.price * (1 - K));
-  toast('Dana cair ke dompet mitra (dikurangi komisi 12%)!');
-  render();
-}
+    const findOrd = id => S.o.find(o => o.id === id);
+    function advanceOrder(id) { const o = findOrd(id); if (o.st < 3) { o.st++; toast('Status: ' + ST[o.st]); render(); } }
+    function requestRev(id) { const o = findOrd(id); o.rev = 1; o.st = 2; toast('Revisi dikirim ke mitra'); render(); }
+    function reportDispute(id) { findOrd(id).disp = 'Ditinjau tim moderasi, dana dibekukan'; toast('Sengketa dilaporkan'); render(); }
+    function resolveDispute(id) { findOrd(id).disp = 'Selesai dimediasi'; toast('Mediasi selesai'); render(); }
+    function releaseEscrow(id) {
+      const o = findOrd(id);
+      if (o.disp[0] === 'D') return toast('Selesaikan mediasi terlebih dahulu');
+      o.done = 1;
+      S.w += Math.round(o.price * (1 - K));
+      toast('Dana cair ke dompet mitra (dikurangi komisi 12%)!');
+      render();
+    }
 
-function sendChat(e) {
-  e.preventDefault();
-  const v = esc($('#ci').value.trim());
-  if (!v) return;
-  S.c.push([1, v]);
-  render();
-  setTimeout(() => { S.c.push([0, 'Terima kasih, laporanmu sedang ditindaklanjuti tim moderasi TugasBantu.']); if (S.tab === 'chat') render(); }, 600);
-}
+    function sendChat(e) {
+      e.preventDefault();
+      const v = esc($('#ci').value.trim());
+      if (!v) return;
+      S.c.push([1, v]);
+      render();
+      setTimeout(() => { S.c.push([0, 'Terima kasih, laporanmu sedang ditindaklanjuti tim moderasi TugasBantu.']); if (S.tab === 'chat') render(); }, 600);
+    }
 
-function acceptJob(id) {
-  const j = S.j.find(x => x.id === id);
-  S.j = S.j.filter(x => x.id !== id);
-  S.o.unshift({ id: 'TB-' + (++S.n), pv: P[0], svc: j.svc, loc: j.loc, when: j.when, price: j.price, pay: 'QRIS', st: 1, rev: 0, disp: '', done: 0, who: j.who + ' (Anonim)' });
-  toast('Tugas diterima! Masuk ke Pekerjaan Aktif.');
-  goTab('job');
-}
+    function acceptJob(id) {
+      const j = S.j.find(x => x.id === id);
+      S.j = S.j.filter(x => x.id !== id);
+      S.o.unshift({ id: 'TB-' + (++S.n), pv: P[0], svc: j.svc, loc: j.loc, when: j.when, price: j.price, pay: 'QRIS', st: 1, rev: 0, disp: '', done: 0, who: j.who + ' (Anonim)' });
+      toast('Tugas diterima! Masuk ke Pekerjaan Aktif.');
+      goTab('job');
+    }
 
-function rejectJob(id) { S.j = S.j.filter(x => x.id !== id); toast('Permintaan dilewati'); render(); }
-function withdrawFunds() { if (S.w <= 0) return toast('Saldo kosong'); S.w = 0; toast('Saldo berhasil dicairkan ke rekening mitra!'); render(); }
+    function rejectJob(id) { S.j = S.j.filter(x => x.id !== id); toast('Permintaan dilewati'); render(); }
+    function withdrawFunds() { if (S.w <= 0) return toast('Saldo kosong'); S.w = 0; toast('Saldo berhasil dicairkan ke rekening mitra!'); render(); }
 
-render();
-</script>
+    render();
+
+    // Deteksi awal Geolocation secara transparan dengan fallback senyap jika tidak diizinkan
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          S.userLoc = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            name: `GPS Browser (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`,
+            source: 'gps',
+            isGpsActive: true
+          };
+          render();
+        },
+        (err) => {
+          // Fallback halus ke default titik kampus UM tanpa mengganggu user
+          console.info('Geolocation browser tidak aktif atau ditolak, menggunakan default Perpustakaan Pusat UM.');
+        },
+        { enableHighAccuracy: false, timeout: 4000, maximumAge: 60000 }
+      );
+    }
+  </script>
 </body>
+
 </html>
