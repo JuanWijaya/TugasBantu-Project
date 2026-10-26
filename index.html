@@ -365,7 +365,7 @@
         { id: 'R3', who: 'A***', org: 'Panitia Futsal Kampus', svc: 'Angkut 4 dus air mineral & perlengkapan medis ke GOR Kampus', price: 25000, loc: 'Sekretariat UKM → GOR Kampus', when: 'Hari ini, 16.15 WIB' }
       ],
       o: [
-        { id: 'TB-1001', pv: P[0], svc: 'Antar paket dokumen ke Gedung Fakultas Teknik', loc: 'Gedung Fakultas Teknik', when: 'Hari ini, 14.00 WIB', price: 8000, pay: 'QRIS', st: 2, rev: 0, disp: '', done: 0, who: 'R*** (Anonim)' }
+        { id: 'TB-1001', pv: P[0], svc: 'Antar paket dokumen ke Gedung Fakultas Teknik', loc: 'Gedung Fakultas Teknik', when: 'Hari ini, 14.00 WIB', price: 8000, pay: 'QRIS', st: 2, rev: 0, disp: '', done: 0, who: 'R*** (Anonim)', chat: [] }
       ]
     };
 
@@ -540,11 +540,15 @@
               <span class="sm:hidden">Dana aman lewat Escrow, identitas tetap anonim.</span>
               <span class="hidden sm:inline">Seluruh mitra melewati verifikasi KTM. Dana aman ditahan di rekening bersama (Escrow) hingga tugas beres, dan identitasmu terjaga secara anonim.</span>
             </p>
-            <div class="mt-5">
+            <div class="mt-5 flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="openCustomOrderModal()" class="bg-white text-ink-900 hover:bg-[#EAF2FF] rounded-xl px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer shadow-xs">
+                ${ic('sparkles', 'w-4 h-4 text-[#1F62C8]')}
+                <span>Buat Pesanan Custom (Bebas Ketik)</span>
+              </button>
               <button type="button" onclick="switchMode('m')" class="bg-[#1F62C8] hover:bg-[#1954AE] text-white rounded-xl px-4 py-2.5 text-xs font-extrabold inline-flex items-center gap-2 transition cursor-pointer shadow-xs">
                 ${ic('briefcase', 'w-4 h-4')}
-                <span class="sm:hidden">Jadi Penyedia Jasa</span>
-                <span class="hidden sm:inline">Ingin cari penghasilan tambahan? Buka Portal Penyedia →</span>
+                <span class="sm:hidden">Jadi Mitra</span>
+                <span class="hidden sm:inline">Portal Penyedia Jasa →</span>
               </button>
             </div>
           </div>
@@ -608,9 +612,16 @@
           </button>
         `).join('')}
       </div>
-      <div class="relative w-full md:w-80">
-        <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">${ic('search', 'w-4 h-4')}</span>
-        <input class="inp pl-10" value="${S.q}" placeholder="Cari nama mitra, fakultas, atau jasa..." oninput="S.q=this.value;renderProviderList()">
+      <div class="flex items-center gap-2 w-full md:w-auto">
+        <div class="relative flex-1 md:w-72">
+          <span class="text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">${ic('search', 'w-4 h-4')}</span>
+          <input class="inp pl-10" value="${S.q}" placeholder="Cari nama mitra, fakultas, atau jasa..." oninput="S.q=this.value;renderProviderList()">
+        </div>
+        <button type="button" onclick="openCustomOrderModal()" class="btn-primary text-xs py-2 px-3.5 shrink-0 shadow-xs flex items-center gap-1.5 whitespace-nowrap">
+          ${ic('sparkles', 'w-3.5 h-3.5')}
+          <span class="hidden sm:inline">Pesanan Custom</span>
+          <span class="sm:hidden">+ Custom</span>
+        </button>
       </div>
     </div>
 
@@ -1220,9 +1231,150 @@
 
     function confirmPaid() {
       const t = S.tmp;
-      S.o.unshift({ id: 'TB-' + (++S.n), pv: t.pv, svc: t.svc, loc: t.loc, when: t.when, price: t.price, pay: t.pay, st: 0, rev: 0, disp: '', done: 0, who: t.who });
+      S.o.unshift({ id: 'TB-' + (++S.n), pv: t.pv, svc: t.svc, loc: t.loc, when: t.when, price: t.price, pay: t.pay, st: 0, rev: 0, disp: '', done: 0, who: t.who, chat: [] });
       closeModal();
       toast('Pembayaran berhasil! Dana ditahan di Escrow.');
+      goTab('ord');
+    }
+
+    // Modal Form Buat Pesanan Custom (Bebas Ketik)
+    function openCustomOrderModal() {
+      showModal(`
+        <div class="flex justify-between items-center pb-3 border-b border-[#CFE0FA]">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-[#EAF2FF] text-[#1F62C8] flex items-center justify-center">
+              ${ic('sparkles', 'w-4 h-4')}
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-ink-900">Buat Pesanan Custom</h3>
+              <p class="text-[11px] text-slate-500">Bebas ketik kebutuhan tugas, tarif, dan lokasi kampus</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeModal()">${ic('x', 'w-5 h-5')}</button>
+        </div>
+
+        <div class="space-y-3.5 text-xs mt-4">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">
+              Deskripsi Tugas (Bebas Ketik) <span class="text-red-500">*</span>
+            </label>
+            <textarea id="co-desc" rows="3" class="inp resize-none" placeholder="Contoh: Antre Kopi Kenangan event Haechan / Titip belikan modul fotokopi gerbang barat..."></textarea>
+            <p class="text-[10px] text-slate-400 mt-1">Jelaskan kebutuhanmu secara spesifik agar mitra mudah memahami tugas.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">
+                Tarif Tawaranmu (Rp) <span class="text-red-500">*</span>
+              </label>
+              <input id="co-price" type="number" min="1000" step="1000" class="inp tabular font-semibold" placeholder="Contoh: 15000">
+              <p class="text-[10px] text-slate-400 mt-1">Dana aman ditahan di Escrow TugasBantu.</p>
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Waktu Pengerjaan</label>
+              <select id="co-when" class="inp font-medium">
+                <option value="Hari ini, Secepatnya">Hari ini, Secepatnya</option>
+                <option value="Hari ini, 1-2 Jam ke Depan">Hari ini, 1-2 Jam ke Depan</option>
+                <option value="Hari ini, Sore (16.00 WIB)">Hari ini, Sore (16.00 WIB)</option>
+                <option value="Besok Pagi (08.00 WIB)">Besok Pagi (08.00 WIB)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">
+              Dropdown Titik Lokasi Kampus <span class="text-red-500">*</span>
+            </label>
+            <select id="co-loc" class="inp font-medium">
+              ${UM_PRESETS.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}
+              <option value="Area Gedung Kuliah / Lab">Area Gedung Kuliah / Lab Lainnya</option>
+              <option value="Kosan Sekitar Kampus">Kosan Mahasiswa Sekitar Kampus</option>
+            </select>
+          </div>
+
+          <label class="flex gap-2.5 items-center bg-[#EAF2FF] border border-[#CFE0FA] p-3 rounded-xl cursor-pointer">
+            <input id="co-anon" type="checkbox" checked class="w-4 h-4 accent-[#1F62C8] rounded">
+            <div>
+              <span class="font-bold text-ink-900 block">Gunakan Mode Anonim (R***)</span>
+              <span class="text-[11px] text-slate-500">Nomor WhatsApp dan identitas aslimu disamarkan demi privasi.</span>
+            </div>
+          </label>
+
+          <div>
+            <label class="font-bold text-slate-700 block mb-1.5">Metode Pembayaran Rekening Bersama (Escrow)</label>
+            <div class="grid grid-cols-3 gap-2">
+              ${['QRIS', 'E-Wallet', 'Transfer Bank'].map((m, i) => `
+                <label class="border border-[#CFE0FA] bg-white rounded-xl p-2.5 text-center font-semibold cursor-pointer hover:bg-[#EAF2FF]/40 text-slate-700 text-xs">
+                  <input type="radio" name="co-pm" value="${m}" ${i === 0 ? 'checked' : ''} class="accent-[#1F62C8]"> ${m}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-3.5 border-t border-[#CFE0FA] flex gap-2">
+          <button type="button" onclick="closeModal()" class="btn-ghost flex-1 py-2.5 text-xs">Batal</button>
+          <button type="button" onclick="submitCustomOrder()" class="btn-primary flex-2 py-2.5 text-xs font-bold">
+            ${ic('check', 'w-4 h-4')} <span>Terbitkan Pesanan Escrow</span>
+          </button>
+        </div>
+      `);
+    }
+
+    function submitCustomOrder() {
+      const desc = $('#co-desc').value.trim();
+      const priceVal = $('#co-price').value.trim();
+      const price = parseInt(priceVal, 10);
+      const loc = $('#co-loc').value;
+      const when = $('#co-when') ? $('#co-when').value : 'Hari ini, Secepatnya';
+      const isAnon = $('#co-anon') ? $('#co-anon').checked : true;
+      const payRadio = document.querySelector('[name=co-pm]:checked');
+      const payMethod = payRadio ? payRadio.value : 'QRIS';
+
+      if (!desc) {
+        toast('Harap tuliskan deskripsi tugas custom terlebih dahulu');
+        $('#co-desc').focus();
+        return;
+      }
+
+      if (!priceVal || isNaN(price) || price < 1000) {
+        toast('Masukkan tarif tawaran yang valid (minimal Rp 1.000)');
+        $('#co-price').focus();
+        return;
+      }
+
+      const newOrder = {
+        id: 'TB-' + (++S.n),
+        pv: { id: 0, name: 'Menunggu Diambil Mitra', fak: 'Terbuka untuk Mitra UM', cat: 'Custom' },
+        svc: esc(desc),
+        loc: loc,
+        when: when,
+        price: price,
+        pay: payMethod,
+        st: 0, // status awal 0: Menunggu Konfirmasi / Menunggu Diambil Mitra
+        rev: 0,
+        disp: '',
+        done: 0,
+        who: isAnon ? 'R*** (Anonim)' : 'Raka Pratama',
+        chat: []
+      };
+
+      S.o.unshift(newOrder);
+
+      // Sinkronkan juga ke antrean Order Masuk Mitra (S.j)
+      S.j.unshift({
+        id: newOrder.id,
+        orderId: newOrder.id,
+        who: newOrder.who,
+        org: 'Pesanan Custom Mahasiswa',
+        svc: esc(desc),
+        price: price,
+        loc: loc,
+        when: when
+      });
+
+      closeModal();
+      toast('Pesanan custom berhasil diterbitkan! Siap diambil mitra.');
       goTab('ord');
     }
 
@@ -1231,7 +1383,7 @@
   <div class="card p-5 flex flex-col justify-between">
     <div>
       <div class="flex justify-between items-center pb-3 border-b border-[#CFE0FA]">
-        <span class="text-xs font-bold text-ink-900">${o.id} • ${o.pv.name}</span>
+        <span class="text-xs font-bold text-ink-900">${o.id} • ${o.pv ? o.pv.name : 'Menunggu Diambil Mitra'}</span>
         <span class="${o.st === 0 ? 'bg-[#FFC72C] text-[#0B2A57]' : o.st === 3 ? 'bg-[#2EB67D] text-white' : 'bg-[#EAF2FF] text-[#0B2A57]'} px-2.5 py-0.5 rounded-full text-[11px] font-bold">${ST[o.st]}</span>
       </div>
       <h3 class="font-bold text-base text-ink-900 mt-3">${o.svc}</h3>
@@ -1251,7 +1403,21 @@
     }
 
     const findOrd = id => S.o.find(o => o.id === id);
-    function advanceOrder(id) { const o = findOrd(id); if (o.st < 3) { o.st++; toast('Status: ' + ST[o.st]); render(); } }
+    function advanceOrder(id) {
+      const o = findOrd(id);
+      if (o.st < 3) {
+        o.st++;
+        if (o.pv && o.pv.id === 0) {
+          o.pv = P[0];
+          // Hapus dari antrean feed mitra S.j karena sudah diambil
+          S.j = S.j.filter(x => x.id !== o.id && x.orderId !== o.id);
+          toast(`Pesanan diambil oleh ${o.pv.name}! Status: ${ST[o.st]}`);
+        } else {
+          toast('Status: ' + ST[o.st]);
+        }
+        render();
+      }
+    }
     function requestRev(id) { const o = findOrd(id); o.rev = 1; o.st = 2; toast('Revisi dikirim ke mitra'); render(); }
     function reportDispute(id) { findOrd(id).disp = 'Ditinjau tim moderasi, dana dibekukan'; toast('Sengketa dilaporkan'); render(); }
     function resolveDispute(id) { findOrd(id).disp = 'Selesai dimediasi'; toast('Mediasi selesai'); render(); }
@@ -1276,7 +1442,13 @@
     function acceptJob(id) {
       const j = S.j.find(x => x.id === id);
       S.j = S.j.filter(x => x.id !== id);
-      S.o.unshift({ id: 'TB-' + (++S.n), pv: P[0], svc: j.svc, loc: j.loc, when: j.when, price: j.price, pay: 'QRIS', st: 1, rev: 0, disp: '', done: 0, who: j.who + ' (Anonim)' });
+      const existingOrd = S.o.find(o => o.id === (j ? (j.orderId || j.id) : null));
+      if (existingOrd) {
+        existingOrd.st = 1;
+        existingOrd.pv = P[0];
+      } else if (j) {
+        S.o.unshift({ id: 'TB-' + (++S.n), pv: P[0], svc: j.svc, loc: j.loc, when: j.when, price: j.price, pay: 'QRIS', st: 1, rev: 0, disp: '', done: 0, who: j.who + ' (Anonim)', chat: [] });
+      }
       toast('Tugas diterima! Masuk ke Pekerjaan Aktif.');
       goTab('job');
     }
