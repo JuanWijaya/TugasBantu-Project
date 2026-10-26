@@ -289,22 +289,33 @@
     const AB = ['Terima Pesanan', 'Mulai Pengerjaan', 'Tandai Selesai'];
 
     const P = [
-      { id: 1, name: 'Dimas Aditya', fak: 'Fakultas Teknik', org: 'Himpunan Mahasiswa Mesin', cat: 'Antar', rate: 4.9, rv: 84, price: 8000, unit: 'per pengantaran', boost: 1, avail: 'Siap Menerima Order (Kosong s.d. 17.00)', eta: '< 25 menit', bio: 'Antar makanan, paket, dan dokumen laporan di area kampus. Same-day delivery, hafal seluruh gedung kuliah dan dekanat.', specs: ['Antar dokumen & berkas akademik', 'Ambil paket di gerbang/pos satpam', 'Titip beli makanan kantin/sekitar kampus'], rev: [['Nina S.', 'Cepat dan sopan, paket aman sampai gedung kuliah.'], ['Reza', 'Tepat waktu, harga ramah kantong mahasiswa.']], lat: -7.9638, lng: 112.6192, locName: 'Fakultas Teknik UM (Gedung G4)', isSim: true },
-      { id: 2, name: 'Alya Putri', fak: 'Fakultas Ekonomi & Bisnis', org: 'BEM FEB', cat: 'Antre', rate: 4.8, rv: 61, price: 15000, unit: 'per antrean', boost: 1, avail: 'Siap Menerima Order (Kosong s.d. 16.00)', eta: 'Update tiap 15 mnt', bio: 'Jasa titip antre fotokopi, legalisir dekanat, loket administrasi akademik, dan antrean kantin saat jam istirahat padat.', specs: ['Antre loket akademik & kemahasiswaan', 'Antre cetak/jilid skripsi saat jam sibuk', 'Laporan posisi antrean via live chat'], rev: [['Bayu', 'Antre 1 jam, dikabari progresnya tiap 15 menit. Sangat terbantu.']], lat: -7.9635, lng: 112.6163, locName: 'FEB UM / Kantin B2', isSim: true },
-      { id: 3, name: 'Fikri Ramadhan', fak: 'Fakultas Vokasi', org: 'Komunitas Rider Kampus', cat: 'Angkut', rate: 4.7, rv: 47, price: 25000, unit: 'per angkutan', boost: 0, avail: 'Siap Menerima Order (Sore & Akhir Pekan)', eta: 'Motor Box + Tali', bio: 'Bantu angkut barang pindahan kos, galon, koper, dan kardus besar menggunakan motor dengan rak boks pengaman.', specs: ['Pindahan kamar kos sekitar kampus', 'Angkut koper ke stasiun/terminal', 'Bantuan angkat barang ke lantai 2/3'], rev: [['Sinta', 'Barang pindahan kos aman semua tanpa lecet.']], lat: -7.9585, lng: 112.6120, locName: 'Pangkalan Sigura-gura / Gerbang Barat UM', isSim: true },
-      { id: 4, name: 'Salsa Wijaya', fak: 'FISIP', org: 'Koperasi Mahasiswa', cat: 'Antar', rate: 4.8, rv: 39, price: 7000, unit: 'per pengantaran', boost: 0, avail: 'Siap Menerima Order (Pagi - Sore)', eta: '< 30 menit', bio: 'Antar jemput laundry, makanan, dan buku perpustakaan dari area kos putri/putra ke dalam area kampus.', specs: ['Ambil & antar laundry kos', 'Pengembalian buku perpustakaan pusat', 'Jastip alat tulis & print mendadak'], rev: [['Dika', 'Makanan masih hangat saat sampai di perpustakaan.']], lat: -7.9628, lng: 112.6172, locName: 'Perpustakaan Pusat UM', isSim: true },
-      { id: 5, name: 'Bagas Tama', fak: 'Fakultas Ilmu Komputer', org: 'Panitia Dies Natalis', cat: 'Angkut', rate: 4.6, rv: 28, price: 30000, unit: 'per angkutan', boost: 0, avail: 'Siap Menerima Order (Fleksibel)', eta: 'Kapasitas Besar', bio: 'Spesialis angkut perlengkapan acara organisasi mahasiswa (UKM/Himpunan): banner, kursi lipat, sound portable, dan dus konsumsi.', specs: ['Logistik kepanitiaan & organisasi kampus', 'Angkut peralatan pameran/bazar', 'Bantuan bongkar muat di lokasi acara'], rev: [['Laras', 'Logistik acara himpunan jadi jauh lebih lancar.']], lat: -7.9645, lng: 112.6185, locName: 'Workshop Lab Teknik UM', isSim: true },
-      { id: 6, name: 'Nadia Kusuma', fak: 'Fakultas Ilmu Budaya', org: 'Duta Kampus', cat: 'Antre', rate: 4.9, rv: 52, price: 12000, unit: 'per antrean', boost: 0, avail: 'Siap Menerima Order (Jam Kerja)', eta: 'Amanah & Rapi', bio: 'Titip antre cetak revisi skripsi, pemberkasan wisuda, dan pengambilan dokumen di biro rektorat.', specs: ['Antre jilid hard-cover skripsi', 'Urut berkas daftar ulang/wisuda', 'Nota fisik difotokan secara transparan'], rev: [['Hafiz', 'Rapi dan amanah, nota fisik langsung difotokan lewat chat.']], lat: -7.9624, lng: 112.6181, locName: 'Graha Rektorat UM', isSim: true }
+      { id: 1, name: 'Dimas Aditya', fak: 'Fakultas Teknik', org: 'Himpunan Mahasiswa Mesin', cat: 'Antar', rate: 4.9, rv: 84, price: 8000, unit: 'per pengantaran', boost: 1, avail: 'Siap Menerima Order (Kosong s.d. 17.00)', eta: '< 25 menit', bio: 'Antar makanan, paket, dan dokumen laporan di area kampus. Same-day delivery, hafal seluruh gedung kuliah dan dekanat.', specs: ['Antar dokumen & berkas akademik', 'Ambil paket di gerbang/pos satpam', 'Titip beli makanan kantin/sekitar kampus'], rev: [['Nina S.', 'Cepat dan sopan, paket aman sampai gedung kuliah.'], ['Reza', 'Tepat waktu, harga ramah kantong mahasiswa.']], lat: -7.9635, lng: 112.6165, locName: 'Fakultas Teknik UM (Gedung B8/B11)', isSim: true },
+      { id: 2, name: 'Alya Putri', fak: 'Fakultas Ekonomi dan Bisnis', org: 'BEM FEB', cat: 'Antre', rate: 4.8, rv: 61, price: 15000, unit: 'per antrean', boost: 1, avail: 'Siap Menerima Order (Kosong s.d. 16.00)', eta: 'Update tiap 15 mnt', bio: 'Jasa titip antre fotokopi, legalisir dekanat, loket administrasi akademik, dan antrean kantin saat jam istirahat padat.', specs: ['Antre loket akademik & kemahasiswaan', 'Antre cetak/jilid skripsi saat jam sibuk', 'Laporan posisi antrean via live chat'], rev: [['Bayu', 'Antre 1 jam, dikabari progresnya tiap 15 menit. Sangat terbantu.']], lat: -7.9632, lng: 112.6148, locName: 'FEB UM (Gedung D8 & D12)', isSim: true },
+      { id: 3, name: 'Fikri Ramadhan', fak: 'Fakultas Vokasi', org: 'Komunitas Rider Kampus', cat: 'Angkut', rate: 4.7, rv: 47, price: 25000, unit: 'per angkutan', boost: 0, avail: 'Siap Menerima Order (Sore & Akhir Pekan)', eta: 'Motor Box + Tali', bio: 'Bantu angkut barang pindahan kos, galon, koper, dan kardus besar menggunakan motor dengan rak boks pengaman.', specs: ['Pindahan kamar kos sekitar kampus', 'Angkut koper ke stasiun/terminal', 'Bantuan angkat barang ke lantai 2/3'], rev: [['Sinta', 'Barang pindahan kos aman semua tanpa lecet.']], lat: -7.9598, lng: 112.6168, locName: 'Fakultas Vokasi (Gedung B32)', isSim: true },
+      { id: 4, name: 'Salsa Wijaya', fak: 'Fakultas Ilmu Sosial', org: 'BEM FIS', cat: 'Antar', rate: 4.8, rv: 39, price: 7000, unit: 'per pengantaran', boost: 0, avail: 'Siap Menerima Order (Pagi - Sore)', eta: '< 30 menit', bio: 'Antar jemput laundry, makanan, dan buku perpustakaan dari area kos putri/putra ke dalam area kampus.', specs: ['Ambil & antar laundry kos', 'Pengembalian buku perpustakaan pusat', 'Jastip alat tulis & print mendadak'], rev: [['Dika', 'Makanan masih hangat saat sampai di perpustakaan.']], lat: -7.9628, lng: 112.6168, locName: 'Perpustakaan UM (Gedung C3)', isSim: true },
+      { id: 5, name: 'Bagas Tama', fak: 'Fakultas Teknik', org: 'Panitia Dies Natalis', cat: 'Angkut', rate: 4.6, rv: 28, price: 30000, unit: 'per angkutan', boost: 0, avail: 'Siap Menerima Order (Fleksibel)', eta: 'Kapasitas Besar', bio: 'Spesialis angkut perlengkapan acara organisasi mahasiswa (UKM/Himpunan): banner, kursi lipat, sound portable, dan dus konsumsi.', specs: ['Logistik kepanitiaan & organisasi kampus', 'Angkut peralatan pameran/bazar', 'Bantuan bongkar muat di lokasi acara'], rev: [['Laras', 'Logistik acara himpunan jadi jauh lebih lancar.']], lat: -7.9620, lng: 112.6140, locName: 'Workshop Lab Teknik (Gedung D19)', isSim: true },
+      { id: 6, name: 'Nadia Kusuma', fak: 'Fakultas Sastra', org: 'Duta Kampus', cat: 'Antre', rate: 4.9, rv: 52, price: 12000, unit: 'per antrean', boost: 0, avail: 'Siap Menerima Order (Jam Kerja)', eta: 'Amanah & Rapi', bio: 'Titip antre cetak revisi skripsi, pemberkasan wisuda, dan pengambilan dokumen di biro rektorat.', specs: ['Antre jilid hard-cover skripsi', 'Urut berkas daftar ulang/wisuda', 'Nota fisik difotokan secara transparan'], rev: [['Hafiz', 'Rapi dan amanah, nota fisik langsung difotokan lewat chat.']], lat: -7.9626, lng: 112.6146, locName: 'Fakultas Sastra (Gedung D15)', isSim: true }
     ];
 
-    // Daftar Titik Acuan Lokasi Kampus Universitas Negeri Malang (Fallback Manual)
+    // Daftar Titik Acuan Lokasi Kampus Universitas Negeri Malang (Sesuai Denah UTBK/Resmi 2025)
     const UM_PRESETS = [
-      { name: 'Perpustakaan Pusat UM (Gedung C1)', lat: -7.9630, lng: 112.6175, desc: 'Pusat Kampus 1 UM Jl. Semarang (Titik Default)' },
-      { name: 'Graha Cakrawala UM (Graca)', lat: -7.9610, lng: 112.6150, desc: 'Gedung Serbaguna & Olahraga UM' },
-      { name: 'Gerbang Utama Jl. Semarang', lat: -7.9605, lng: 112.6180, desc: 'Pintu Masuk Utama Depan Rektorat UM' },
-      { name: 'Graha Rektorat UM', lat: -7.9625, lng: 112.6180, desc: 'Pusat Administrasi & Layanan Birokrasi' },
-      { name: 'Fakultas Teknik UM (Gedung G4/G5)', lat: -7.9638, lng: 112.6192, desc: 'Area Fakultas Teknik & Lab Mesin' },
-      { name: 'FEB UM & Kantin B2', lat: -7.9635, lng: 112.6163, desc: 'Fakultas Ekonomi dan Bisnis' },
+      { name: 'Perpustakaan UM (Gedung C3)', lat: -7.9628, lng: 112.6168, desc: 'Perpustakaan Pusat UM Jl. Semarang (Titik Default)' },
+      { name: 'Graha Rektorat (Gedung A)', lat: -7.9625, lng: 112.6178, desc: 'Pusat Administrasi & Layanan Birokrasi' },
+      { name: 'Gedung Kuliah Bersama (Gedung A19)', lat: -7.9615, lng: 112.6190, desc: 'Gedung Kuliah Bersama (GKB)' },
+      { name: 'Fakultas Teknik (Gedung B8 / B11 / B12)', lat: -7.9635, lng: 112.6165, desc: 'Area Fakultas Teknik & Lab Terpadu' },
+      { name: 'Fakultas Ekonomi dan Bisnis (Gedung D8 & D12)', lat: -7.9632, lng: 112.6148, desc: 'Area FEB UM' },
+      { name: 'Fakultas Sastra (Gedung D15)', lat: -7.9626, lng: 112.6146, desc: 'Fakultas Sastra UM' },
+      { name: 'Fakultas Matematika dan IPA (Gedung B22-B24)', lat: -7.9612, lng: 112.6172, desc: 'FMIPA Gedung B22-B24' },
+      { name: 'Fakultas Vokasi (Gedung B32)', lat: -7.9598, lng: 112.6168, desc: 'Fakultas Vokasi Dekat Pintu Veteran' },
+      { name: 'Fakultas Ilmu Sosial (Gedung A6)', lat: -7.9642, lng: 112.6182, desc: 'FIS Gedung A6 Dekat Pintu Selatan' },
+      { name: 'Fakultas Kedokteran (Gedung B2)', lat: -7.9650, lng: 112.6172, desc: 'FK Gedung B2 Dekat Jl. Surabaya' },
+      { name: 'Fakultas Psikologi (Gedung B6)', lat: -7.9638, lng: 112.6175, desc: 'Fakultas Psikologi Gedung B6' },
+      { name: 'Fakultas Ilmu Pendidikan (Gedung D4 & D6)', lat: -7.9638, lng: 112.6145, desc: 'FIP Gedung D4 & D6' },
+      { name: 'Fakultas Ilmu Keolahragaan (Gedung C6)', lat: -7.9618, lng: 112.6155, desc: 'FIK Dekat Stadion D21 & Kolam Renang' },
+      { name: 'Sekolah Pascasarjana (Gedung A21)', lat: -7.9612, lng: 112.6188, desc: 'Sekolah Pascasarjana Gedung A21' },
+      { name: 'UPT PTIK (Gedung B5)', lat: -7.9640, lng: 112.6170, desc: 'Pusat TIK & Layanan Sistem Informasi' },
+      { name: 'Graha Cakrawala / Graca (Gedung C8)', lat: -7.9608, lng: 112.6152, desc: 'Gedung Serbaguna & Acara Utama UM' },
+      { name: 'Gerbang Utama Jl. Semarang', lat: -7.9622, lng: 112.6195, desc: 'Pintu Masuk Utama Depan Rektorat UM' },
       { name: 'Kosan Area Sumbersari / Sigura-gura', lat: -7.9580, lng: 112.6110, desc: 'Kawasan Kos Mahasiswa Sekitar Kampus' }
     ];
 
@@ -332,9 +343,9 @@
     }
 
     const ADS = [
-      { id: 'ad1', ic: 'printer', title: 'Print Kilat Kampus', desc: 'Diskon 10% cetak laporan & jilid skripsi', tag: 'Mitra Lokal', code: 'TUGASPRINT10', loc: 'Jl. Lingkar Kampus No. 12' },
-      { id: 'ad2', ic: 'book', title: 'Fotokopi Koperasi Mahasiswa', desc: 'Paket jilid hard-cover mulai Rp15.000', tag: 'Populer', code: 'KOPMAHEMAT', loc: 'Gedung Student Center Lt. 1' },
-      { id: 'ad3', ic: 'coffee', title: 'Kafe Tugas & Diskusi', desc: 'Kopi susu mahasiswa Rp8.000 + WiFi', tag: 'Sponsor', code: 'KOPITUGAS8K', loc: 'Samping Perpustakaan Pusat' }
+      { id: 'ad1', ic: 'printer', title: 'Print Kilat Kampus', desc: 'Diskon 10% cetak laporan & jilid skripsi', tag: 'Mitra Lokal', code: 'TUGASPRINT10', loc: 'Dekat Gedung Kuliah Bersama (A19)' },
+      { id: 'ad2', ic: 'book', title: 'Fotokopi Koperasi Mahasiswa', desc: 'Paket jilid hard-cover mulai Rp15.000', tag: 'Populer', code: 'KOPMAHEMAT', loc: 'Gedung C2 Samping Perpustakaan (C3)' },
+      { id: 'ad3', ic: 'coffee', title: 'Kafe Tugas & Diskusi', desc: 'Kopi susu mahasiswa Rp8.000 + WiFi', tag: 'Sponsor', code: 'KOPITUGAS8K', loc: 'Samping Perpustakaan UM (Gedung C3)' }
     ];
 
     const S = {
@@ -349,23 +360,23 @@
       myBoost: true,
       n: 1001,
       r: 5,
-      // State Lokasi Pengguna untuk Fitur Nearby (Default: Perpustakaan Pusat UM)
+      // State Lokasi Pengguna untuk Fitur Nearby (Default: Perpustakaan UM Gedung C3)
       userLoc: {
-        lat: -7.9630,
-        lng: 112.6175,
-        name: 'Perpustakaan Pusat UM',
+        lat: -7.9628,
+        lng: 112.6168,
+        name: 'Perpustakaan UM (Gedung C3)',
         source: 'preset',
         isGpsActive: false,
         presetIndex: 0
       },
       c: [[0, 'Halo! Tim Moderasi & CS TugasBantu online. Ada yang bisa kami bantu terkait pesanan atau keamanan dana Escrow kamu?']],
       j: [
-        { id: 'R1', who: 'N***', org: 'Pengurus BEM', svc: 'Antar dokumen proposal ke Gedung Dekanat Teknik', price: 10000, loc: 'Perpustakaan Pusat → Fakultas Teknik', when: 'Hari ini, 30 menit lagi' },
-        { id: 'R2', who: 'F***', org: 'Mahasiswa Tingkat Akhir', svc: 'Antre fotokopi dan jilid hard-cover laporan skripsi (3 rangkap)', price: 20000, loc: 'Fotokopi Gerbang Utama', when: 'Hari ini, 15.30 WIB' },
-        { id: 'R3', who: 'A***', org: 'Panitia Futsal Kampus', svc: 'Angkut 4 dus air mineral & perlengkapan medis ke GOR Kampus', price: 25000, loc: 'Sekretariat UKM → GOR Kampus', when: 'Hari ini, 16.15 WIB' }
+        { id: 'R1', who: 'N***', org: 'Pengurus BEM', svc: 'Antar dokumen proposal ke Dekanat Teknik (Gedung B8)', price: 10000, loc: 'Perpustakaan (Gedung C3) → Fakultas Teknik (Gedung B8)', when: 'Hari ini, 30 menit lagi' },
+        { id: 'R2', who: 'F***', org: 'Mahasiswa Tingkat Akhir', svc: 'Antre fotokopi dan jilid hard-cover laporan skripsi (3 rangkap)', price: 20000, loc: 'Fotokopi Gerbang Utama Jl. Semarang', when: 'Hari ini, 15.30 WIB' },
+        { id: 'R3', who: 'A***', org: 'Panitia Futsal Kampus', svc: 'Angkut 4 dus air mineral & perlengkapan medis ke Stadion UM (D21)', price: 25000, loc: 'Gedung Kuliah Bersama (A19) → Stadion UM (D21)', when: 'Hari ini, 16.15 WIB' }
       ],
       o: [
-        { id: 'TB-1001', pv: P[0], svc: 'Antar paket dokumen ke Gedung Fakultas Teknik', loc: 'Gedung Fakultas Teknik', when: 'Hari ini, 14.00 WIB', price: 8000, pay: 'QRIS', st: 2, rev: 0, disp: '', done: 0, who: 'R*** (Anonim)', chat: [] }
+        { id: 'TB-1001', pv: P[0], svc: 'Antar paket dokumen ke Fakultas Teknik (Gedung B11)', loc: 'Fakultas Teknik UM (Gedung B11)', when: 'Hari ini, 14.00 WIB', price: 8000, pay: 'QRIS', st: 2, rev: 0, disp: '', done: 0, who: 'R*** (Anonim)', chat: [] }
       ]
     };
 
@@ -1196,7 +1207,9 @@
       <div class="grid grid-cols-2 gap-2">
         <div>
           <label class="font-bold text-slate-700 block mb-1">Lokasi</label>
-          <select id="b2" class="inp"><option>Gerbang Utama</option><option>Perpustakaan Pusat</option><option>Gedung Fakultas</option></select>
+          <select id="b2" class="inp">
+            ${UM_PRESETS.map(p => `<option value="${p.name}">${p.name}</option>`).join('')}
+          </select>
         </div>
         <div>
           <label class="font-bold text-slate-700 block mb-1">Waktu</label>
